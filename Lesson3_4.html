@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Bank SM - Lesson 3, 4</title>
+  <style>
+    /* =========================================================================
+       CSS VARIABLES & THEME (LIGHT / DARK MODE)
+       ========================================================================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #f43f5e;
+
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-hover: #334155;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: #10b981;
+
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: #f43f5e;
+
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: #f59e0b;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       LAYOUT & HEADER
+       ========================================================================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .main-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* =========================================================================
+       CARDS & COMMON UI ELEMENTS
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 28px;
+      animation: fadeUp 0.22s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+    .btn-amber:hover { filter: brightness(1.06); }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--bg-hover); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-icon:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .btn-full { width: 100%; }
+
+    /* =========================================================================
+       START / SETUP SCREEN
+       ========================================================================= */
+    .setup-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .setup-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .setup-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .meta-chip.best {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .settings-list {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 22px 0 24px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+    }
+
+    .setting-row + .setting-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .setting-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .setting-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--border-strong);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .switch input:checked + .slider { background-color: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .select-input {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+    }
+    .select-input:focus { border-color: var(--primary); }
+
+    .setup-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       QUIZ RUNNER SCREEN
+       ========================================================================= */
+    .quiz-topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .progress-counter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .mode-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .live-metrics {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .metric-ok { color: var(--success); }
+    .metric-err { color: var(--danger); }
+    .metric-streak { color: var(--amber); }
+    .metric-time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #8b5cf6);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .progress-fill.review-mode {
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+    }
+
+    /* Question Card */
+    .question-card.review-border {
+      border-color: var(--amber-border);
+    }
+
+    .review-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      word-break: break-word;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) .option-key {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-btn.is-correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--success-border);
+      color: #fff;
+    }
+
+    .option-btn.is-wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .option-btn.is-wrong .option-key {
+      background: var(--danger-border);
+      color: #fff;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* Feedback & Next Row */
+    .feedback-bar {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-bar.ok {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .feedback-bar.err {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       CHECKPOINT TRANSITION SCREEN
+       ========================================================================= */
+    .checkpoint-card {
+      text-align: center;
+      border: 2px solid var(--amber-border);
+      padding: 36px 28px;
+    }
+
+    .checkpoint-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkpoint-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .checkpoint-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 480px;
+      margin: 0 auto 24px;
+    }
+
+    /* =========================================================================
+       RESULTS SCREEN
+       ========================================================================= */
+    .results-hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-circle-pct {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-circle-lbl {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-box-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-box-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .results-actions .btn {
+      flex: 1 1 200px;
+    }
+
+    .review-section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .wrong-item {
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .wrong-item-q {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .wrong-item-ans {
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .ans-user { color: var(--danger); margin-bottom: 4px; }
+    .ans-right { color: var(--success); }
+
+    .perfect-box {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background: var(--text-main);
+      color: var(--bg-card);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.2s ease-out;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .setup-title { font-size: 1.35rem; }
+      .question-text { font-size: 1.05rem; }
+      .option-btn { padding: 13px 14px; font-size: 0.93rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="header-inner">
+      <button id="btn-brand-home" class="brand" title="Quay về màn hình cài đặt">
+        <span class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </span>
+        <span id="header-title">Test Bank SM - Lesson 3, 4</span>
+      </button>
+
+      <div class="header-actions">
+        <button id="btn-header-quit" class="btn btn-ghost hidden" title="Quay về cài đặt">Thoát</button>
+        <button id="btn-theme-toggle" class="btn btn-icon" aria-label="Đổi chế độ Sáng/Tối" title="Đổi chế độ Sáng/Tối">
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ==================== VIEW 1: SETUP / READY SCREEN ==================== -->
+    <section id="view-setup" class="card">
+      <div class="setup-header">
+        <div class="badge-pill">100% Offline • Sẵn sàng làm bài</div>
+        <h1 id="setup-title" class="setup-title">Test Bank SM - Lesson 3, 4</h1>
+        <div class="setup-meta">
+          <span class="meta-chip">Tổng số: <span id="setup-count">23</span> câu hỏi</span>
+          <span id="setup-best-chip" class="meta-chip best hidden">Điểm cao nhất: <span id="setup-best-val">0%</span></span>
+        </div>
+      </div>
+
+      <div class="settings-list">
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Xáo trộn thứ tự câu hỏi</div>
+            <div class="setting-desc">Ngẫu nhiên hóa vị trí các câu mỗi lượt làm bài</div>
+          </div>
+          <label class="switch">
+            <input id="opt-shuffle-q" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Xáo trộn thứ tự đáp án</div>
+            <div class="setting-desc">Tự động giữ cố định các đáp án như "All of these", "All of the above" ở cuối</div>
+          </div>
+          <label class="switch">
+            <input id="opt-shuffle-a" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Ôn lại câu sai giữa chừng</div>
+            <div class="setting-desc">Tự động mở vòng gỡ điểm cho các câu vừa làm sai</div>
+          </div>
+          <select id="opt-checkpoint" class="select-input">
+            <option value="5" selected>Sau mỗi 5 câu</option>
+            <option value="10">Sau mỗi 10 câu</option>
+            <option value="15">Sau mỗi 15 câu</option>
+            <option value="0">Tắt</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-full">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        Bắt đầu làm bài
+      </button>
+
+      <div class="setup-footer">
+        <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
+        <button id="btn-load-json" class="btn btn-ghost">Nạp file .json khác</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ RUNNER ==================== -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-stats-row">
+          <div class="progress-counter">
+            <span id="quiz-progress-label">Câu 1 / 23</span>
+            <span id="quiz-review-badge" class="mode-tag hidden">Vòng ôn câu sai</span>
+          </div>
+          <div class="live-metrics">
+            <span class="metric-ok" title="Số câu đúng">✓ <span id="stat-correct">0</span></span>
+            <span class="metric-err" title="Số câu sai">✕ <span id="stat-wrong">0</span></span>
+            <span class="metric-streak" title="Chuỗi đúng liên tiếp">🔥 <span id="stat-streak">0</span></span>
+            <span class="metric-time" title="Thời gian làm bài">⏱ <span id="stat-timer">00:00</span></span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="quiz-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-card" class="card question-card">
+        <div id="review-strip" class="review-strip hidden">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span id="review-strip-text">Vòng ôn lại câu sai — Cần trả lời đúng để tiếp tục</span>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+        <div id="options-list" class="options-list"></div>
+
+        <div id="feedback-bar" class="feedback-bar hidden">
+          <span id="feedback-msg"></span>
+          <button id="btn-next" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.9rem;">
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+
+      <p class="shortcut-hint">
+        Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> để chọn đáp án • <kbd>Enter</kbd> hoặc <kbd>Space</kbd> để qua câu tiếp
+      </p>
+    </section>
+
+    <!-- ==================== VIEW 3: CHECKPOINT TRANSITION ==================== -->
+    <section id="view-checkpoint" class="card checkpoint-card hidden">
+      <div class="checkpoint-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </div>
+      <h2 id="checkpoint-title" class="checkpoint-title">Vòng ôn lại câu sai (0 câu)</h2>
+      <p id="checkpoint-desc" class="checkpoint-desc">
+        Bạn vừa trả lời sai một vài câu trong đợt vừa rồi. Hãy làm lại cho đến khi chọn đúng toàn bộ để ghi nhớ chắc chắn trước khi tiếp tục!
+      </p>
+      <button id="btn-start-checkpoint" class="btn btn-amber">
+        Bắt đầu ôn ngay →
+      </button>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULTS SCREEN ==================== -->
+    <section id="view-results" class="card hidden">
+      <div class="results-hero">
+        <div class="score-circle">
+          <span id="res-pct" class="score-circle-pct">0%</span>
+          <span class="score-circle-lbl">Chính xác</span>
+        </div>
+        <h2 id="res-heading" class="setup-title" style="font-size: 1.45rem;">Hoàn thành bài luyện tập!</h2>
+        <p id="res-sub" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-box-label">Điểm lần đầu</div>
+          <div id="res-score" class="stat-box-value">0/23</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Chính xác</div>
+          <div id="res-acc" class="stat-box-value">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Thời gian</div>
+          <div id="res-time" class="stat-box-value">00:00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Điểm cao nhất</div>
+          <div id="res-best" class="stat-box-value">0%</div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button id="btn-retry-wrong" class="btn btn-amber hidden">
+          Làm lại 0 câu bị sai
+        </button>
+        <button id="btn-replay-all" class="btn btn-primary">
+          Replay (Làm lại toàn bộ)
+        </button>
+        <button id="btn-back-setup" class="btn btn-secondary">
+          Quay về cài đặt
+        </button>
+      </div>
+
+      <div class="review-section-title">Chi tiết các câu trả lời sai</div>
+      <div id="wrong-review-list"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU CÂU HỎI NHÚNG SẴN (BẠN CÓ THỂ DÁN FILE JSON KHÁC VÀO ĐÂY ĐỂ ĐỔI ĐỀ)
+    // =========================================================================
+    const QUIZ_TITLE = "Test Bank SM - Lesson 3, 4";
+    const EMBEDDED_QUESTIONS = [
+  {
+    "q": "Which of the following is not one of the five generic types of competitive strategy?",
+    "options": [
+      "Focused low-cost provider strategy",
+      "Broad differentiation strategy",
+      "Overall low-cost provider strategy",
+      "Market share dominator strategy"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The generic types of competitive strategies include:",
+    "options": [
+      "build market share, maintain market share, and slowly surrender market share.",
+      "offensive strategies and defensive strategies.",
+      "low-cost provider, broad differentiation, focused low-cost, focused differentiation, and best-cost provider strategies.",
+      "low-cost/low-price strategies, high-quality/high-price strategies, medium-quality/medium-price strategies, low-cost/high-price strategies."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "A company’s competitive strategy deals with:",
+    "options": [
+      "management’s game plan for securing a competitive advantage relative to rivals.",
+      "what its strategy will be in such functional areas as R&D, production, sales and marketing, distribution, finance and accounting, and so on.",
+      "its efforts to change its position on the industry’s strategic group map.",
+      "its plans for entering into strategic alliances, utilizing mergers or acquisitions to strengthen its market position, outsourcing some in-house activities to outside specialists, and integrating forward or backward."
+    ],
+    "answer": 0
+  },
+  {
+    "q": "A low-cost leader’s basis for competitive advantage is:",
+    "options": [
+      "lower prices than rival firms.",
+      "using a low-cost/low-price approach to gain the biggest market share.",
+      "high buyer switching costs.",
+      "lower overall costs than competitors."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "A competitive strategy of striving to be the low-cost provider is particularly attractive when:",
+    "options": [
+      "buyers are not price sensitive.",
+      "the industry is made up of a large number or equal-sized rivals.",
+      "there are many ways to achieve product differentiation that have value to buyers.",
+      "price competition is especially vigorous, buyers have low switching costs, and the majority of industry sales are made to a few, large volume buyers."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Succeed with a low-cost provider strategy, company managers have to:",
+    "options": [
+      "pursue backward or forward integration to detour suppliers or buyers with considerable bargaining power and leverage.",
+      "move the performance of most all value chain activities to low-wage countries.",
+      "sell direct to users of their product or service and eliminate use of wholesale and retail intermediaries.",
+      "do two things: (1) perform value chain activities more cost-effectively than rivals and (2) be proactive in revamping the firm’s overall value chain to eliminate or bypass “nonessential” cost-producing activities."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Successful differentiation allows a firm to:",
+    "options": [
+      "command the largest market share in the industry.",
+      "set the industry ceiling on price.",
+      "avoid being overly concerned about whether entry barriers into the industry are high or low.",
+      "command a premium price for its product and/or increase unit sales and/or gain buyer loyalty to its brand."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Perceived value and signaling value are often an important part of a successful differentiation strategy when:",
+    "options": [
+      "the nature of differentiation is hard to quantify.",
+      "buyers are making a first-time purchase.",
+      "repurchase of the product or service is infrequent.",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Broad differentiation strategies generally work best in market circumstances where:",
+    "options": [
+      "buyer needs and preferences are too diverse to be fully satisfied by a standardized product.",
+      "most buyers have similar needs and use the product in the same ways.",
+      "the products of rivals are weakly differentiated and most competitors are resorting to clever advertising to try to set their product offerings apart.",
+      "buyers are price sensitive and buying switching costs are quite low."
+    ],
+    "answer": 0
+  },
+  {
+    "q": "What sets focused (or market niche) strategies apart from low-cost leadership and broad differentiation strategies is:",
+    "options": [
+      "the extra attention paid to top-notch product performance and product quality.",
+      "their concentrated attention on a narrow piece of the overall market.",
+      "greater opportunity for competitive advantage.",
+      "their suitability for market situations where most industry rivals have weakly differentiated products."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "A focused low-cost strategy seeks to achieve competitive advantage by:",
+    "options": [
+      "outmatching competitors in offering niche members an absolute rock-bottom price.",
+      "delivering more value for the money than other competitors.",
+      "performing the primary value chain activities at a lower cost per unit than can the industry’s low-cost leaders.",
+      "serving buyers in the target market niche at a lower cost and lower price than rivals."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "A focused differentiation strategy aims at securing competitive advantage:",
+    "options": [
+      "by providing niche members with a top-of-the-line product at a premium price.",
+      "by catering to buyers looking for an upscale product at an attractively low price.",
+      "with a product or service offering carefully designed to appeal to the unique preferences and needs of a narrow, well-defined group of buyers.",
+      "by developing product attributes that no other company in the industry has."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "A firm pursuing a best-cost provider strategy:",
+    "options": [
+      "seeks to be the low-cost provider in the largest and fastest-growing (or best) market segment.",
+      "tries to have the best cost (as compared to rivals) for each activity in the industry’s value chain.",
+      "tries to outcompete a low-cost provider by attracting buyers on the basis of charging the best price.",
+      "seeks to deliver superior value to buyers by satisfying their expectations on key quality/service/features/ performance attributes and beating their expectations on price (given what rivals are charging for much the same attributes)."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The aim of the best-cost provider strategy is to create a competitive advantage by:",
+    "options": [
+      "incorporating attractive or upscale product attributes at a lower cost than rivals",
+      "offering buyers the industry’s best-performing product at the best cost and best (lowest) price in the industry.",
+      "attracting buyers on the basis of having the industry’s overall best-performing product at a price that is slightly below the industry-average price.",
+      "outcompeting rivals using low-cost provider strategies."
+    ],
+    "answer": 0
+  },
+  {
+    "q": "For a best-cost provider strategy to be successful, a company must have:",
+    "options": [
+      "excellent marketing and sales skills in convincing buyers to pay a premium price for the attributes/ features incorporated in its product.",
+      "the capability to incorporate upscale attributes at lower costs than rivals whose products have similar upscale attributes.",
+      "access to greater learning/experience curve effects and scale economies than rivals.",
+      "one of the best-known and most respected brand names in the industry."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Which of the following is not among the principal offensive strategy options that a company can employ?",
+    "options": [
+      "Leapfrogging competitors by being the first adopter of next-generation technologies or being first to market with next-generation products",
+      "Offering an equally good or better product at a lower price",
+      "Blocking the avenues open to challengers",
+      "Attacking the competitive weakness of rivals"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "A hit-and-run or guerrilla warfare type offensive strategies involve:",
+    "options": [
+      "random offensive attacks used by a market leader to steal customers away from unsuspecting smaller rivals.",
+      "undertaking surprise moves to secure an advantageous position in a fast-growing and profitable market segment; usually the guerrilla signals rivals that it will use deep price cuts to defend its newly won position.",
+      "work best if the guerrilla is the industry’s low-cost leader.",
+      "unexpected attacks (usually by a small competitor) to grab sales and market share from complacent or distracted rivals."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Which one of the following is not an offensive strategy option?",
+    "options": [
+      "Adopting or improving on good ideas of other companies (rivals or otherwise)",
+      "Deliberately attacking those market segments where key rivals make big profits",
+      "Launching a preemptive strike to capture a rare opportunity",
+      "Introducing new features or models to fill vacant niches in its overall product offering and better match the product offerings of key rivals"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The purposes of defensive strategies include:",
+    "options": [
+      "discouraging deep price discounting on the part of ambitious rivals seeking to capture additional sales and market share.",
+      "lowering the risk of being attacked by rivals, weakening the impact of any attack that occurs, and influencing challengers to aim their offensive efforts at other rivals.",
+      "insulating a company from the impact of competitive pressures and industry driving forces.",
+      "weakening competitors in ways that make them largely irrelevant."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Which one of the following is not a good example of a defensive strategy to protect a company’s market share and competitive position?",
+    "options": [
+      "Adding new features or models and otherwise broadening the product line to close off vacant niches and gaps to opportunity-seeking challengers",
+      "Thwarting the efforts of rivals to attack with lower prices by maintaining economy-priced options of its own",
+      "Engaging in a preemptive strike strategy in an effort to discourage rivals from being aggressive",
+      "Signaling challengers that retaliation is likely in the event that they launch an attack"
+    ],
+    "answer": 2
+  },
+  {
+    "q": "First-mover advantages are unlikely to be present in which one of the following instances?",
+    "options": [
+      "When pioneering helps build a firm’s image and reputation with buyers",
+      "When first-time customers remain strongly loyal to pioneering firms in making repeat purchases",
+      "When early commitments to new technologies, new-style components, new or emerging distribution channels, and so on can produce an absolute cost advantage over rivals",
+      "When rapid market evolution (due to fast-paced changes in technology or buyer preferences) presents opportunities to leapfrog a first mover’s products with more attractive next-version products"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "In which of the following instances are first-mover disadvantages not likely to arise?",
+    "options": [
+      "When the costs of pioneering are much higher than being a follower and only negligible buyer loyalty or cost savings accrue to the pioneer",
+      "When rivals are employing offensive strategies rather than defensive strategies",
+      "When the products of an innovator are somewhat primitive and do not live up to buyer expectations",
+      "When buyers are skeptical about the benefits of a new technology or product being pioneered by a first mover"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Vertical integration strategies:",
+    "options": [
+      "extend a company’s competitive and operating scope because its operations extend across more parts of the total industry value chain.",
+      "are one of the best strategic options for helping companies win the race for global market leadership.",
+      "are a cost effective means of expanding a company’s lineup of products and services.",
+      "are particularly effective in boosting a company’s ability to expand into additional geographic markets, particularly the markets of foreign countries."
+    ],
+    "answer": 0
+  },
+  {
+    "q": "The two most compelling reasons for a company to pursue vertical integration (either forward or backward) are to:",
+    "options": [
+      "expand into foreign markets and/or control more of the industry value chain.",
+      "broaden the firm’s product line and/or avoid the need for outsourcing.",
+      "enable use of offensive strategies and/or gain a first-mover advantage over rivals in revamping the industry value chain.",
+      "strengthen the company’s competitive position and/or boost its profitability."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Outsourcing strategies:",
+    "options": [
+      "are nearly always a more attractive strategic option than merger and acquisition strategies.",
+      "carry the substantial risk of raising a company’s costs.",
+      "carry the substantial risk of making a company overly dependent on its suppliers.",
+      "involve farming out value chain activities presently performed in-house to outside specialists and strategic allies."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The big risk of employing an outsourcing strategy is:",
+    "options": [
+      "the increased time it takes to respond effectively to the fresh strategic moves of rival firms.",
+      "hollowing out the competitive capabilities a company needs to be a master of its own destiny.",
+      "impairing a company’s capability to be a leader in product innovation.",
+      "increased vulnerability to shifts in buyer demand."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "The big risk of employing an outsourcing strategy is:",
+    "options": [
+      "causing the company to become partially integrated instead of being fully integrated.",
+      "hollowing out a firm’s own capabilities and losing touch with activities and expertise that contribute fundamentally to the firm’s competitiveness and market success.",
+      "hurting a company’s R&D capability.",
+      "putting the company in the position of being a late mover instead of an early mover."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "A strategic alliance:",
+    "options": [
+      "is a collaborative arrangement where companies join forces to defeat mutual competitive rivals.",
+      "involves two or more companies joining forces to pursue vertical integration.",
+      "is a formal agreement between two or more companies in which there is strategically relevant collaboration of some sort, joint contribution of resources, shared risk, shared control, and mutual dependence.",
+      "is a partnership between two companies that is typically intended to eliminate the need to engage in outsourcing."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "The reasons firms enter into strategic alliances is to:",
+    "options": [
+      "expedite the development of new technologies.",
+      "overcome deficits in their operation.",
+      "improve supply chain efficiency.",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Mergers and acquisitions are often driven by such strategic objectives as to:",
+    "options": [
+      "expand a company’s geographic coverage, extend its business into new product categories, or gain quick access to new technologies or other resources and capabilities.",
+      "weaken the bargaining power of either key suppliers or key customers.",
+      "reduce the company’s vulnerability to industry driving forces.",
+      "facilitate a company’s shift from one type of competitive strategy to another."
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Mergers and acquisitions:",
+    "options": [
+      "are nearly always successful in achieving their desired purpose (unlike strategic alliances and collaborative partnerships).",
+      "all too frequently do not produce the hoped-for outcomes.",
+      "are generally more effective in securing a new competitive advantage than in protecting an existing competitive advantage.",
+      "are highly risky because of the financial drain that comes from using the company’s cash resources to pay for the costs of the merger or acquisition."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "The reasons a company opts to expand outside its home market include:",
+    "options": [
+      "gaining access to new customers for the company’s products/services.",
+      "spreading its business risk across a wider market base.",
+      "achieving lower costs and enhancing the company’s competitiveness.",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Which of the following is not a typical reason for a company to expand into the markets of foreign countries?",
+    "options": [
+      "To gain access to new customers",
+      "To strengthen its capability to employ offensive strategies, especially those that involve preemptive strikes",
+      "To achieve lower costs and enhance the firm’s competitiveness",
+      "To capitalize on company competencies and capabilities"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Which of the following is not an accurate statement as concerns competing in the markets of foreign countries?",
+    "options": [
+      "A multicountry strategy is generally superior to a global strategy.",
+      "There are country-to-country differences in consumer buying habits and buyer tastes and preferences.",
+      "A company must contend with fluctuating exchange rates and country-to-country variations in host- government restrictions and requirements.",
+      "Product designs suitable for one country are often inappropriate in another."
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Competing in the markets of foreign countries entails dealing with such factors as:",
+    "options": [
+      "fluctuating exchange rates, country-to-country variations in host-government restrictions and requirements, and variations in cultural, demographic, and market conditions.",
+      "important country-to-country differences in consumer buying habits and buyer tastes and preferences.",
+      "whether to customize the company’s offerings in each different country market or whether to offer a mostly standardized product worldwide.",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The advantages of manufacturing goods in a particular country:",
+    "options": [
+      "are significantly impacted by where its production, distribution, and customer service activities are located.",
+      "can be affected by differences in operating costs and profitability due to wage rate and worker productivity.",
+      "can be affected by differences in energy costs, environmental regulations, tax rates, and inflation rates.",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Which of the following is not one of the strategy options for expanding into markets of foreign countries?",
+    "options": [
+      "A profit sanctuary strategy",
+      "An export strategy",
+      "A licensing strategy",
+      "Establish a subsidiary in a foreign market strategy"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "The advantages of using an export strategy to build a customer base in foreign markets include:",
+    "options": [
+      "being able to minimize shipping costs, avoid tariffs, and curb the effects of fluctuating exchange rates.",
+      "minimizing capital requirements and involvement in foreign markets.",
+      "being cheaper and more cost effective than licensing and franchising.",
+      "being cheaper and more cost effective than a multicountry strategy."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "The advantages of using a licensing strategy to participate in foreign markets include:",
+    "options": [
+      "being especially well suited to the use of cross-market subsidization.",
+      "being able to charge lower prices than rivals.",
+      "enabling a company to achieve competitive advantage quickly and easily.",
+      "being able to leverage the company’s technical know-how or patents without committing significant additional resources to markets that are unfamiliar, politically volatile, economically uncertain, or otherwise risky."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "A “think local, act local” multidomestic type of strategy:",
+    "options": [
+      "is very risky, given fluctuating exchange rates and the propensity of foreign governments to impose tariffs on imported goods.",
+      "is usually defeated by a “think global, act global” type of strategy.",
+      "is more appealing the bigger the country-to-country differences in buyer tastes, cultural traditions, and marketing methods.",
+      "is generally an inferior strategy when one or more foreign competitors is pursuing a global low-cost strategy."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "A “think local, act local” multidomestic strategy works particularly well when:",
+    "options": [
+      "host governments enact regulations requiring that products sold locally meet strictly defined manufacturing specifications or performance standards.",
+      "there are significant country-to-country differences in customer preferences and buying habits.",
+      "diverse and complicated trade restrictions of host governments preclude the use of a uniform strategy from country to country.",
+      "All of the above"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "A “think global, act global” approach to crafting a global strategy involves:",
+    "options": [
+      "pursuing the same basic competitive strategy theme (low-cost, differentiation, best-cost, focused) in all countries where the firm does business.",
+      "selling much the same products under the same brand names everywhere and expanding into most, if not all, nations where there is significant buyer demand.",
+      "integrating and coordinating the company’s strategic moves worldwide.",
+      "All of the above"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "To use location to build competitive advantage, a company that operates multinationally or globally must:",
+    "options": [
+      "employ either an export strategy or a franchising strategy.",
+      "scatter its production plants across many countries in different parts of the world so as to minimize transportation costs.",
+      "consider (1) whether to concentrate each activity it performs in a few select countries or disperse performance of the activity to many nations and (2) in which countries to locate particular activities.",
+      "locate production plants in those countries having suppliers that can supply all the necessary raw materials and components so as to avoid inbound shipping costs."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Which one of the following is not one of the elements of crafting corporate strategy for a diversified company?",
+    "options": [
+      "Picking new industries to enter and deciding on the means of entry",
+      "Choosing the appropriate value chain for each business the company has entered",
+      "Pursuing opportunities to leverage cross-business value chain relationships and strategic fits into competitive advantage",
+      "Steering corporate resources into the most attractive business units"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "The three tests for judging whether a particular diversification move can create value for shareholders are:",
+    "options": [
+      "the attractiveness test, the profitability test, and the shareholder value test.",
+      "the strategic fit test, the competitive advantage test, and the return on investment test.",
+      "the resource fit test, the profitability test, and the shareholder value test.",
+      "the attractiveness test, the cost-of-entry test, and the better-off test."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The cost-of-entry test for evaluating whether diversification into a particular industry is likely to build shareholder value involves:",
+    "options": [
+      "determining whether a newly entered business presents opportunities to cost-efficiently transfer competitively valuable skills or technology from one business to another.",
+      "determining whether the cost to enter the target industry will strain the company’s credit rating.",
+      "considering whether a company’s costs to enter the target industry are so high that the potentials for good profitability and return on investment are eroded.",
+      "determining whether the cost to enter the target industry will raise or lower the company’s total profits."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "The most popular strategy for entering new businesses and accomplishing diversification is:",
+    "options": [
+      "forming a joint venture with another company to enter the target industry.",
+      "internal start-up.",
+      "acquisition of an existing business already in the chosen industry.",
+      "forming a strategic alliance with another company to enter the target industry."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "A joint venture is an attractive way for a company to enter a new industry when:",
+    "options": [
+      "the pool of attractive acquisition candidates in the target industry is relatively small.",
+      "it needs better access to economies of scope in order to be cost-competitive.",
+      "the industry is growing slowly and adding too much capacity too soon could create oversupply conditions.",
+      "the opportunity is too risky or complex for a company to pursue alone or when a company lacks some important resources or competencies and needs a partner to supply them."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The essential requirement for different businesses to be “related” is that:",
+    "options": [
+      "their value chains possess competitively valuable cross-business relationships.",
+      "the products of the different businesses are bought by much the same types of buyers.",
+      "the products of the different businesses are sold in the same types of retail stores.",
+      "the businesses have several key suppliers in common."
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Which of the following is an important appeal of a related diversification strategy?",
+    "options": [
+      "Represents an effective way of capturing valuable financial fit benefits",
+      "Offers opportunities to transfer skills, expertise, technical know-how, or other capabilities from one business to another",
+      "Offers significant opportunities to strongly differentiate a company’s product offerings from those of rivals",
+      "Is more likely to pass the cost-of-entry test and the capital gains test than unrelated diversification"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "The best place to look for cross-business strategic fits is:",
+    "options": [
+      "in R&D and technology activities.",
+      "in supply chain activities.",
+      "in sales and marketing activities.",
+      "anywhere along the respective value chains of related businesses—no one place is best."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Which of the following is a diversified business with one major “core” business and a collection of small related or unrelated businesses?",
+    "options": [
+      "Broadly diversified enterprise",
+      "Narrowly diversified enterprise",
+      "Multibusiness enterprise",
+      "Dominant business enterprise"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The principal managerial actions and initiatives undertaken in the strategy execution process include which of the following?",
+    "options": [
+      "Deciding how much to spend on employee training",
+      "Instituting policies and procedures that facilitate rather than impede effective strategy execution",
+      "Doing an effective job of empowering employees",
+      "Revamping the value chain in a manner calculated to maximize operating efficiency"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "The principal managerial actions and initiatives undertaken in the strategy execution process include which of the following?",
+    "options": [
+      "Building an organization with the capabilities, people, and structure needed for execution",
+      "Instituting policies and procedures that facilitate rather than impede effective strategy execution",
+      "Allocating ample resources to required activities",
+      "All of these."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The three components of building a capable organization are:",
+    "options": [
+      "making periodic changes in the firm’s internal organization to keep people from getting into a comfortable rut, instituting a decentralized approach to decision making, and developing the appropriate competencies and capabilities.",
+      "hiring a capable top management team, empowering employees, and establishing a strategy-supportive corporate culture.",
+      "putting a centralized decision-making structure in place, determining who should have responsibility for each value chain activity, and aligning the corporate culture with key policies, procedures, and operating practices.",
+      "staffing the organization, building core competencies and competitive capabilities, and structuring the organization and work effort."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Building an organization capable of good strategy execution entails:",
+    "options": [
+      "staffing the organization, building core competencies and competitive capabilities, and structuring the organization and work effort.",
+      "decentralizing authority for performing strategy-critical value chain activities, establishing at least two distinctive competencies, and hiring talented employees.",
+      "investing heavily in employee training, using an empowered organization design and organization structure in order to maximize labor productivity, and employing effective incentive compensation systems.",
+      "centralizing authority in the hands of a chief strategy implementer so as to create the leadership authority for driving implementation forward at a rapid pace."
+    ],
+    "answer": 0
+  }
+];
+    // =========================================================================
+    // KẾT THÚC KHỐI DỮ LIỆU NHÚNG
+    // =========================================================================
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+    const THEME_KEY = 'offline_quiz_theme_v1';
+
+    // Pattern nhận diện các đáp án cần giữ cố định ở vị trí cuối cùng khi xáo trộn
+    const PIN_LAST_REGEX = /^(all of (these|the above)|none of (these|the above)|tất cả đều (đúng|sai)|cả .* đều (đúng|sai))\.?$/i;
+
+    const app = {
+      title: QUIZ_TITLE,
+      questions: normalizeQuestions(EMBEDDED_QUESTIONS),
+      view: 'setup', // 'setup' | 'quiz' | 'checkpoint' | 'results'
+      settings: {
+        shuffleQuestions: true,
+        shuffleOptions: true,
+        checkpointInterval: 5
+      },
+      session: null,
+      timerInterval: null
+    };
+
+    // Chuẩn hóa mảng câu hỏi và gán ID duy nhất
+    function normalizeQuestions(list) {
+      return list
+        .filter(item => item && typeof item.q === 'string' && Array.isArray(item.options) && item.options.length >= 2 && typeof item.answer === 'number')
+        .map((item, idx) => ({
+          id: idx,
+          q: item.q.trim(),
+          options: item.options.map(o => String(o).trim()),
+          answer: item.answer
+        }));
+    }
+
+    function getBestScoreKey() {
+      return 'offline_quiz_best_' + app.title.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    }
+
+    function getBestScore() {
+      try {
+        const val = localStorage.getItem(getBestScoreKey());
+        return val !== null ? parseInt(val, 10) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveBestScore(pct) {
+      try {
+        const current = getBestScore();
+        if (current === null || pct > current) {
+          localStorage.setItem(getBestScoreKey(), String(pct));
+        }
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Xáo trộn đáp án thông minh: giữ cố định các đáp án "All of these / All of the above..." ở cuối
+    function prepareOptions(question, shouldShuffle) {
+      const mapped = question.options.map((text, origIdx) => ({ text, origIdx }));
+      if (!shouldShuffle) return mapped;
+
+      const pinned = [];
+      const movable = [];
+      mapped.forEach(opt => {
+        if (PIN_LAST_REGEX.test(opt.text.trim())) {
+          pinned.push(opt);
+        } else {
+          movable.push(opt);
+        }
+      });
+      return [...shuffleArray(movable), ...pinned];
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function showToast(msg) {
+      const existing = document.querySelector('.toast');
+      if (existing) existing.remove();
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // VIEW MANAGEMENT & THEME
+    // =========================================================================
+    function switchView(name) {
+      app.view = name;
+      ['setup', 'quiz', 'checkpoint', 'results'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
+      });
+      const showQuit = (name === 'quiz' || name === 'checkpoint');
+      document.getElementById('btn-header-quit').classList.toggle('hidden', !showQuit);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? (saved === 'dark') : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function renderSetupScreen() {
+      stopTimer();
+      document.getElementById('header-title').textContent = app.title;
+      document.getElementById('setup-title').textContent = app.title;
+      document.getElementById('setup-count').textContent = app.questions.length;
+      document.title = `${app.title} — Luyện Trắc Nghiệm Offline`;
+
+      const best = getBestScore();
+      const bestChip = document.getElementById('setup-best-chip');
+      if (best !== null) {
+        bestChip.classList.remove('hidden');
+        document.getElementById('setup-best-val').textContent = `${best}%`;
+      } else {
+        bestChip.classList.add('hidden');
+      }
+      switchView('setup');
+    }
+
+    // =========================================================================
+    // TIMER
+    // =========================================================================
+    function startTimer() {
+      stopTimer();
+      app.timerInterval = setInterval(() => {
+        if (!app.session) return;
+        const sec = Math.floor((Date.now() - app.session.startTime) / 1000);
+        document.getElementById('stat-timer').textContent = formatTime(sec);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (app.timerInterval) {
+        clearInterval(app.timerInterval);
+        app.timerInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // QUIZ ENGINE (MAIN FLOW + CHECKPOINT RETRY UNTIL CORRECT)
+    // =========================================================================
+    function startQuiz(customPool = null, isWrongOnlyMode = false) {
+      app.settings.shuffleQuestions = document.getElementById('opt-shuffle-q').checked;
+      app.settings.shuffleOptions = document.getElementById('opt-shuffle-a').checked;
+      app.settings.checkpointInterval = parseInt(document.getElementById('opt-checkpoint').value, 10) || 0;
+
+      let pool = customPool ? [...customPool] : [...app.questions];
+      if (pool.length === 0) {
+        showToast('Không có câu hỏi để bắt đầu.');
+        return;
+      }
+      if (app.settings.shuffleQuestions) {
+        pool = shuffleArray(pool);
+      }
+
+      app.session = {
+        isWrongOnlyMode,
+        mainQueue: pool,
+        mainIndex: 0,
+        answeredInBatch: 0,
+        batchWrong: [],
+
+        inReview: false,
+        reviewQueue: [],
+        reviewTotalInitial: 0,
+        reviewCleared: 0,
+
+        correctFirstTry: 0,
+        wrongFirstTry: 0,
+        streak: 0,
+        wrongRecords: [], // { question, chosenOrigIdx }
+
+        currentOptions: [],
+        isAnswered: false,
+        startTime: Date.now()
+      };
+
+      document.getElementById('stat-timer').textContent = '00:00';
+      startTimer();
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    function getActiveQuestion() {
+      const s = app.session;
+      return s.inReview ? s.reviewQueue[0] : s.mainQueue[s.mainIndex];
+    }
+
+    function renderQuestion() {
+      const s = app.session;
+      const question = getActiveQuestion();
+      if (!question) {
+        finishQuiz();
+        return;
+      }
+
+      s.isAnswered = false;
+      s.currentOptions = prepareOptions(question, app.settings.shuffleOptions);
+
+      // Update top progress & badges
+      const totalMain = s.mainQueue.length;
+      const progressFill = document.getElementById('quiz-progress-fill');
+      const reviewBadge = document.getElementById('quiz-review-badge');
+      const reviewStrip = document.getElementById('review-strip');
+      const card = document.getElementById('question-card');
+
+      if (s.inReview) {
+        const remaining = s.reviewQueue.length;
+        const pct = Math.round((s.reviewCleared / Math.max(1, s.reviewTotalInitial)) * 100);
+        document.getElementById('quiz-progress-label').textContent = `Ôn câu sai (còn ${remaining} câu)`;
+        progressFill.style.width = `${pct}%`;
+        progressFill.classList.add('review-mode');
+        reviewBadge.classList.remove('hidden');
+        reviewStrip.classList.remove('hidden');
+        document.getElementById('review-strip-text').textContent =
+          `Vòng ôn lại câu sai — Còn ${remaining} câu cần trả lời đúng để tiếp tục`;
+        card.classList.add('review-border');
+      } else {
+        const currentNum = s.mainIndex + 1;
+        const pct = Math.round((s.mainIndex / totalMain) * 100);
+        document.getElementById('quiz-progress-label').textContent = `Câu ${currentNum} / ${totalMain}`;
+        progressFill.style.width = `${pct}%`;
+        progressFill.classList.remove('review-mode');
+        reviewBadge.classList.add('hidden');
+        reviewStrip.classList.add('hidden');
+        card.classList.remove('review-border');
+      }
+
+      document.getElementById('stat-correct').textContent = s.correctFirstTry;
+      document.getElementById('stat-wrong').textContent = s.wrongFirstTry;
+      document.getElementById('stat-streak').textContent = s.streak;
+
+      // Render question & options
+      document.getElementById('question-text').textContent = question.q;
+      const listEl = document.getElementById('options-list');
+      listEl.innerHTML = s.currentOptions.map((opt, idx) => `
+        <button type="button" class="option-btn" data-idx="${idx}" data-orig="${opt.origIdx}">
+          <span class="option-key">${LETTERS[idx] || (idx + 1)}</span>
+          <span>${escapeHtml(opt.text)}</span>
+        </button>
+      `).join('');
+
+      listEl.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          handleSelectOption(parseInt(btn.dataset.orig, 10));
+        });
+      });
+
+      document.getElementById('feedback-bar').classList.add('hidden');
+    }
+
+    function handleSelectOption(chosenOrigIdx) {
+      const s = app.session;
+      if (!s || s.isAnswered) return;
+      s.isAnswered = true;
+
+      const question = getActiveQuestion();
+      const isCorrect = (chosenOrigIdx === question.answer);
+
+      if (!s.inReview) {
+        if (isCorrect) {
+          s.correctFirstTry++;
+          s.streak++;
+        } else {
+          s.wrongFirstTry++;
+          s.streak = 0;
+          s.batchWrong.push(question);
+          s.wrongRecords.push({ question, chosenOrigIdx });
+        }
+      } else {
+        // Trong vòng ôn: nếu đúng thì loại khỏi hàng đợi, nếu sai thì đẩy về cuối hàng đợi để làm lại
+        const currentQ = s.reviewQueue.shift();
+        if (isCorrect) {
+          s.reviewCleared++;
+          s.streak++;
+        } else {
+          s.streak = 0;
+          s.reviewQueue.push(currentQ);
+        }
+      }
+
+      // Cập nhật số liệu live
+      document.getElementById('stat-correct').textContent = s.correctFirstTry;
+      document.getElementById('stat-wrong').textContent = s.wrongFirstTry;
+      document.getElementById('stat-streak').textContent = s.streak;
+
+      // Tô màu đáp án
+      let correctLetter = '';
+      document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        const orig = parseInt(btn.dataset.orig, 10);
+        if (orig === question.answer) {
+          btn.classList.add('is-correct');
+          correctLetter = LETTERS[idx] || (idx + 1);
+        } else if (orig === chosenOrigIdx && !isCorrect) {
+          btn.classList.add('is-wrong');
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      });
+
+      // Hiện thanh phản hồi
+      const fbBar = document.getElementById('feedback-bar');
+      const fbMsg = document.getElementById('feedback-msg');
+      fbBar.classList.remove('hidden', 'ok', 'err');
+      if (isCorrect) {
+        fbBar.classList.add('ok');
+        fbMsg.textContent = s.inReview
+          ? 'Chính xác! Bạn đã vượt qua câu này.'
+          : 'Chính xác! Làm tốt lắm.';
+      } else {
+        fbBar.classList.add('err');
+        fbMsg.textContent = s.inReview
+          ? `Chưa đúng (Đáp án: ${correctLetter}). Câu này sẽ được hỏi lại ở cuối vòng ôn.`
+          : `Chưa chính xác. Đáp án đúng là ${correctLetter}.`;
+      }
+    }
+
+    function nextStep() {
+      const s = app.session;
+      if (!s || !s.isAnswered) return;
+
+      if (s.inReview) {
+        if (s.reviewQueue.length === 0) {
+          s.inReview = false;
+          if (s.mainIndex >= s.mainQueue.length) {
+            finishQuiz();
+            return;
+          }
+          showToast('Đã hoàn thành vòng ôn câu sai! Tiếp tục bài làm.');
+        }
+        renderQuestion();
+        return;
+      }
+
+      // Tiến tới câu tiếp theo trong luồng chính
+      s.mainIndex++;
+      s.answeredInBatch++;
+
+      const interval = app.settings.checkpointInterval;
+      const reachedInterval = interval > 0 && s.answeredInBatch >= interval;
+      const reachedEnd = s.mainIndex >= s.mainQueue.length;
+
+      // Nếu đạt mốc N câu (và chưa phải câu cuối cùng) mà có câu sai -> mở màn hình chuyển tiếp vòng ôn
+      if (reachedInterval && !reachedEnd && s.batchWrong.length > 0) {
+        s.answeredInBatch = 0;
+        const count = s.batchWrong.length;
+        document.getElementById('checkpoint-title').textContent = `Vòng ôn lại câu sai (${count} câu)`;
+        document.getElementById('checkpoint-desc').textContent =
+          `Bạn có ${count} câu trả lời sai trong đợt vừa rồi. Hãy làm lại cho đến khi chọn đúng toàn bộ trước khi tiếp tục luồng câu hỏi chính.`;
+        switchView('checkpoint');
+        return;
+      }
+
+      if (reachedInterval) {
+        s.answeredInBatch = 0;
+      }
+
+      if (reachedEnd) {
+        finishQuiz();
+        return;
+      }
+
+      renderQuestion();
+    }
+
+    function startCheckpointRound() {
+      const s = app.session;
+      if (!s || s.batchWrong.length === 0) return;
+      s.inReview = true;
+      s.reviewQueue = shuffleArray(s.batchWrong);
+      s.reviewTotalInitial = s.reviewQueue.length;
+      s.reviewCleared = 0;
+      s.batchWrong = [];
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // RESULTS SCREEN
+    // =========================================================================
+    function finishQuiz() {
+      stopTimer();
+      const s = app.session;
+      const total = s.mainQueue.length;
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - s.startTime) / 1000));
+      const pct = total > 0 ? Math.round((s.correctFirstTry / total) * 100) : 0;
+
+      if (!s.isWrongOnlyMode) {
+        saveBestScore(pct);
+      }
+      const best = getBestScore();
+
+      document.getElementById('res-pct').textContent = `${pct}%`;
+      document.getElementById('res-score').textContent = `${s.correctFirstTry}/${total}`;
+      document.getElementById('res-acc').textContent = `${pct}%`;
+      document.getElementById('res-time').textContent = formatTime(elapsedSec);
+      document.getElementById('res-best').textContent = best !== null ? `${best}%` : `${pct}%`;
+
+      document.getElementById('res-sub').textContent = s.isWrongOnlyMode
+        ? `${app.title} (Chế độ làm lại câu sai)`
+        : app.title;
+
+      const heading = document.getElementById('res-heading');
+      if (pct === 100) heading.textContent = 'Xuất sắc! Bạn đã đúng 100%!';
+      else if (pct >= 80) heading.textContent = 'Rất tốt! Gần đạt điểm tuyệt đối rồi!';
+      else if (pct >= 50) heading.textContent = 'Khá tốt! Hãy ôn kỹ các câu sai bên dưới nhé.';
+      else heading.textContent = 'Cố lên! Làm lại vài lượt sẽ nhớ rất nhanh.';
+
+      // Nút làm lại các câu bị sai
+      const btnRetryWrong = document.getElementById('btn-retry-wrong');
+      if (s.wrongRecords.length > 0) {
+        btnRetryWrong.classList.remove('hidden');
+        btnRetryWrong.textContent = `Làm lại ${s.wrongRecords.length} câu bị sai`;
+      } else {
+        btnRetryWrong.classList.add('hidden');
+      }
+
+      // Danh sách câu sai
+      const wrongListEl = document.getElementById('wrong-review-list');
+      if (s.wrongRecords.length === 0) {
+        wrongListEl.innerHTML = `<div class="perfect-box">Tuyệt vời! Bạn không trả lời sai câu nào trong lượt này.</div>`;
+      } else {
+        wrongListEl.innerHTML = s.wrongRecords.map((rec, i) => `
+          <div class="wrong-item">
+            <div class="wrong-item-q">${i + 1}. ${escapeHtml(rec.question.q)}</div>
+            <div class="wrong-item-ans">
+              <div class="ans-user"><strong>Bạn chọn:</strong> ${escapeHtml(rec.question.options[rec.chosenOrigIdx])}</div>
+              <div class="ans-right"><strong>Đáp án đúng:</strong> ${escapeHtml(rec.question.options[rec.question.answer])}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      switchView('results');
+    }
+
+    // =========================================================================
+    // LOAD EXTERNAL JSON FILE (OPTIONAL SECONDARY FEATURE)
+    // =========================================================================
+    function handleExternalJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error('Invalid format');
+          const normalized = normalizeQuestions(parsed);
+          if (normalized.length === 0) {
+            showToast('File JSON không có câu hỏi hợp lệ nào.');
+            return;
+          }
+          app.title = file.name.replace(/\.json$/i, '');
+          app.questions = normalized;
+          renderSetupScreen();
+          showToast(`Đã nạp thành công ${normalized.length} câu hỏi!`);
+        } catch (err) {
+          showToast('File JSON không đúng định dạng chuẩn.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderSetupScreen();
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+      document.getElementById('btn-brand-home').addEventListener('click', renderSetupScreen);
+      document.getElementById('btn-header-quit').addEventListener('click', renderSetupScreen);
+
+      document.getElementById('btn-start').addEventListener('click', () => startQuiz(null, false));
+      document.getElementById('btn-next').addEventListener('click', nextStep);
+      document.getElementById('btn-start-checkpoint').addEventListener('click', startCheckpointRound);
+
+      document.getElementById('btn-retry-wrong').addEventListener('click', () => {
+        if (!app.session || app.session.wrongRecords.length === 0) return;
+        const missedQuestions = app.session.wrongRecords.map(r => r.question);
+        startQuiz(missedQuestions, true);
+      });
+
+      document.getElementById('btn-replay-all').addEventListener('click', () => startQuiz(null, false));
+      document.getElementById('btn-back-setup').addEventListener('click', renderSetupScreen);
+
+      // Nạp file JSON phụ
+      const jsonInput = document.getElementById('json-file-input');
+      document.getElementById('btn-load-json').addEventListener('click', () => jsonInput.click());
+      jsonInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) {
+          handleExternalJson(e.target.files[0]);
+          jsonInput.value = '';
+        }
+      });
+
+      // Phím tắt bàn phím
+      document.addEventListener('keydown', (e) => {
+        if (app.view === 'checkpoint') {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            startCheckpointRound();
+          }
+          return;
+        }
+
+        if (app.view !== 'quiz' || !app.session) return;
+
+        const key = e.key.toLowerCase();
+        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+
+        if (key in keyMap && !app.session.isAnswered) {
+          const idx = keyMap[key];
+          if (app.session.currentOptions[idx]) {
+            e.preventDefault();
+            handleSelectOption(app.session.currentOptions[idx].origIdx);
+          }
+          return;
+        }
+
+        if ((e.key === 'Enter' || e.key === ' ') && app.session.isAnswered) {
+          e.preventDefault();
+          nextStep();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

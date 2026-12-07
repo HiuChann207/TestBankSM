@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Bank SM - Lesson 1 — Luyện Trắc Nghiệm Offline</title>
+  <style>
+    /* =========================================================================
+       CSS VARIABLES & THEME (LIGHT / DARK MODE)
+       ========================================================================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #f43f5e;
+
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-hover: #334155;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: #10b981;
+
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: #f43f5e;
+
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: #f59e0b;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       LAYOUT & HEADER
+       ========================================================================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .main-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* =========================================================================
+       CARDS & COMMON UI ELEMENTS
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 28px;
+      animation: fadeUp 0.22s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+    .btn-amber:hover { filter: brightness(1.06); }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--bg-hover); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-icon:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .btn-full { width: 100%; }
+
+    /* =========================================================================
+       START / SETUP SCREEN
+       ========================================================================= */
+    .setup-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .setup-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .setup-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .meta-chip.best {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .settings-list {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 22px 0 24px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+    }
+
+    .setting-row + .setting-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .setting-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .setting-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--border-strong);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .switch input:checked + .slider { background-color: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .select-input {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+    }
+    .select-input:focus { border-color: var(--primary); }
+
+    .setup-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       QUIZ RUNNER SCREEN
+       ========================================================================= */
+    .quiz-topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .progress-counter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .mode-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .live-metrics {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .metric-ok { color: var(--success); }
+    .metric-err { color: var(--danger); }
+    .metric-streak { color: var(--amber); }
+    .metric-time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #8b5cf6);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .progress-fill.review-mode {
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+    }
+
+    /* Question Card */
+    .question-card.review-border {
+      border-color: var(--amber-border);
+    }
+
+    .review-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      word-break: break-word;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) .option-key {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-btn.is-correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--success-border);
+      color: #fff;
+    }
+
+    .option-btn.is-wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .option-btn.is-wrong .option-key {
+      background: var(--danger-border);
+      color: #fff;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* Feedback & Next Row */
+    .feedback-bar {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-bar.ok {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .feedback-bar.err {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       CHECKPOINT TRANSITION SCREEN
+       ========================================================================= */
+    .checkpoint-card {
+      text-align: center;
+      border: 2px solid var(--amber-border);
+      padding: 36px 28px;
+    }
+
+    .checkpoint-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkpoint-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .checkpoint-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 480px;
+      margin: 0 auto 24px;
+    }
+
+    /* =========================================================================
+       RESULTS SCREEN
+       ========================================================================= */
+    .results-hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-circle-pct {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-circle-lbl {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-box-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-box-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .results-actions .btn {
+      flex: 1 1 200px;
+    }
+
+    .review-section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .wrong-item {
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .wrong-item-q {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .wrong-item-ans {
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .ans-user { color: var(--danger); margin-bottom: 4px; }
+    .ans-right { color: var(--success); }
+
+    .perfect-box {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background: var(--text-main);
+      color: var(--bg-card);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.2s ease-out;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .setup-title { font-size: 1.35rem; }
+      .question-text { font-size: 1.05rem; }
+      .option-btn { padding: 13px 14px; font-size: 0.93rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="header-inner">
+      <button id="btn-brand-home" class="brand" title="Quay về màn hình cài đặt">
+        <span class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </span>
+        <span id="header-title">Test Bank SM - Lesson 1</span>
+      </button>
+
+      <div class="header-actions">
+        <button id="btn-header-quit" class="btn btn-ghost hidden" title="Quay về cài đặt">Thoát</button>
+        <button id="btn-theme-toggle" class="btn btn-icon" aria-label="Đổi chế độ Sáng/Tối" title="Đổi chế độ Sáng/Tối">
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ==================== VIEW 1: SETUP / READY SCREEN ==================== -->
+    <section id="view-setup" class="card">
+      <div class="setup-header">
+        <div class="badge-pill">100% Offline • Sẵn sàng làm bài</div>
+        <h1 id="setup-title" class="setup-title">Test Bank SM - Lesson 1</h1>
+        <div class="setup-meta">
+          <span class="meta-chip">Tổng số: <span id="setup-count">23</span> câu hỏi</span>
+          <span id="setup-best-chip" class="meta-chip best hidden">Điểm cao nhất: <span id="setup-best-val">0%</span></span>
+        </div>
+      </div>
+
+      <div class="settings-list">
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Xáo trộn thứ tự câu hỏi</div>
+            <div class="setting-desc">Ngẫu nhiên hóa vị trí các câu mỗi lượt làm bài</div>
+          </div>
+          <label class="switch">
+            <input id="opt-shuffle-q" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Xáo trộn thứ tự đáp án</div>
+            <div class="setting-desc">Tự động giữ cố định các đáp án như "All of these", "All of the above" ở cuối</div>
+          </div>
+          <label class="switch">
+            <input id="opt-shuffle-a" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Ôn lại câu sai giữa chừng</div>
+            <div class="setting-desc">Tự động mở vòng gỡ điểm cho các câu vừa làm sai</div>
+          </div>
+          <select id="opt-checkpoint" class="select-input">
+            <option value="5" selected>Sau mỗi 5 câu</option>
+            <option value="10">Sau mỗi 10 câu</option>
+            <option value="15">Sau mỗi 15 câu</option>
+            <option value="0">Tắt</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-full">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        Bắt đầu làm bài
+      </button>
+
+      <div class="setup-footer">
+        <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
+        <button id="btn-load-json" class="btn btn-ghost">Nạp file .json khác</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ RUNNER ==================== -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-stats-row">
+          <div class="progress-counter">
+            <span id="quiz-progress-label">Câu 1 / 23</span>
+            <span id="quiz-review-badge" class="mode-tag hidden">Vòng ôn câu sai</span>
+          </div>
+          <div class="live-metrics">
+            <span class="metric-ok" title="Số câu đúng">✓ <span id="stat-correct">0</span></span>
+            <span class="metric-err" title="Số câu sai">✕ <span id="stat-wrong">0</span></span>
+            <span class="metric-streak" title="Chuỗi đúng liên tiếp">🔥 <span id="stat-streak">0</span></span>
+            <span class="metric-time" title="Thời gian làm bài">⏱ <span id="stat-timer">00:00</span></span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="quiz-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-card" class="card question-card">
+        <div id="review-strip" class="review-strip hidden">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span id="review-strip-text">Vòng ôn lại câu sai — Cần trả lời đúng để tiếp tục</span>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+        <div id="options-list" class="options-list"></div>
+
+        <div id="feedback-bar" class="feedback-bar hidden">
+          <span id="feedback-msg"></span>
+          <button id="btn-next" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.9rem;">
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+
+      <p class="shortcut-hint">
+        Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> để chọn đáp án • <kbd>Enter</kbd> hoặc <kbd>Space</kbd> để qua câu tiếp
+      </p>
+    </section>
+
+    <!-- ==================== VIEW 3: CHECKPOINT TRANSITION ==================== -->
+    <section id="view-checkpoint" class="card checkpoint-card hidden">
+      <div class="checkpoint-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </div>
+      <h2 id="checkpoint-title" class="checkpoint-title">Vòng ôn lại câu sai (0 câu)</h2>
+      <p id="checkpoint-desc" class="checkpoint-desc">
+        Bạn vừa trả lời sai một vài câu trong đợt vừa rồi. Hãy làm lại cho đến khi chọn đúng toàn bộ để ghi nhớ chắc chắn trước khi tiếp tục!
+      </p>
+      <button id="btn-start-checkpoint" class="btn btn-amber">
+        Bắt đầu ôn ngay →
+      </button>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULTS SCREEN ==================== -->
+    <section id="view-results" class="card hidden">
+      <div class="results-hero">
+        <div class="score-circle">
+          <span id="res-pct" class="score-circle-pct">0%</span>
+          <span class="score-circle-lbl">Chính xác</span>
+        </div>
+        <h2 id="res-heading" class="setup-title" style="font-size: 1.45rem;">Hoàn thành bài luyện tập!</h2>
+        <p id="res-sub" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-box-label">Điểm lần đầu</div>
+          <div id="res-score" class="stat-box-value">0/23</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Chính xác</div>
+          <div id="res-acc" class="stat-box-value">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Thời gian</div>
+          <div id="res-time" class="stat-box-value">00:00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Điểm cao nhất</div>
+          <div id="res-best" class="stat-box-value">0%</div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button id="btn-retry-wrong" class="btn btn-amber hidden">
+          Làm lại 0 câu bị sai
+        </button>
+        <button id="btn-replay-all" class="btn btn-primary">
+          Replay (Làm lại toàn bộ)
+        </button>
+        <button id="btn-back-setup" class="btn btn-secondary">
+          Quay về cài đặt
+        </button>
+      </div>
+
+      <div class="review-section-title">Chi tiết các câu trả lời sai</div>
+      <div id="wrong-review-list"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU CÂU HỎI NHÚNG SẴN (BẠN CÓ THỂ DÁN FILE JSON KHÁC VÀO ĐÂY ĐỂ ĐỔI ĐỀ)
+    // =========================================================================
+    const QUIZ_TITLE = "Test Bank SM - Lesson 1";
+    const EMBEDDED_QUESTIONS = [
+      {
+        "q": "A company achieves sustainable competitive advantage when:",
+        "options": [
+          "it has a profitable business model.",
+          "a sufficiently large number of buyers have a lasting preference for its products or services as compared to the offerings of competitors.",
+          "it is able to maximize shareholder wealth.",
+          "it is consistently able to achieve both its strategic and financial objectives."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "Which of the following is a frequently used strategic approach to setting a company apart from rivals and achieving a sustainable competitive advantage?",
+        "options": [
+          "Striving to be the industry’s low-cost provider, thereby aiming for a cost-based competitive advantage",
+          "Outcompeting rivals on the basis of such differentiating features as higher quality, wider product selection, added performance, better service, more attractive styling, or technological superiority",
+          "Focusing on a narrow market niche and winning a competitive edge by doing a better job than rivals of serving the special needs and tastes of buyers comprising the niche",
+          "All of these"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "A company’s strategy consists of:",
+        "options": [
+          "actions to develop a more appealing business model than rivals.",
+          "plans involving alignment of organizational activities and strategic objectives.",
+          "offensive and defensive moves to generate revenues and increase profit margins.",
+          "competitive moves and approaches that managers have developed to grow the business, attract and please customers, conduct operations, and achieve targeted objectives."
+        ],
+        "answer": 3
+      },
+      {
+        "q": "The most important aspect(s) of a company’s business strategy:",
+        "options": [
+          "are the actions and moves in the marketplace that managers take to gain a sustainable competitive advantage.",
+          "is figuring out how to maximize profits and shareholder value.",
+          "concerns how to improve the efficiency of its business model.",
+          "deals with how management plans to maximize profits while, at the same time, operating in a socially responsible manner."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Which of the following statements about a company’s realized strategy is true?",
+        "options": [
+          "A company’s realized strategy is mostly hidden to outside view and is deliberately kept under wraps by top-level managers.",
+          "A company’s realized strategy is typically planned well in advance and usually deviates little from the planned set of actions.",
+          "A company’s realized strategy generally changes very little over time unless a newly appointed CEO decides to take the company in a new direction with a new strategy.",
+          "A company’s realized strategy is typically a blend of deliberate/planned initiatives and emergent/ unplanned reactive strategy elements."
+        ],
+        "answer": 3
+      },
+      {
+        "q": "A winning strategy is one that:",
+        "options": [
+          "builds strategic fit, is socially responsible, and maximizes shareholder wealth.",
+          "is highly profitable and boosts the company’s market share.",
+          "results in a company becoming the dominant industry leader.",
+          "fits the company’s internal and external situation, builds sustainable competitive advantage, and improves company performance."
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Which of the following questions ought to be used to distinguish a winning strategy from a so-so or flawed strategy?",
+        "options": [
+          "Does the strategy contain a sufficient number of emergent/reactive elements?",
+          "Is the company putting too little emphasis on growth and profitability and too much emphasis on behaving in an ethical and socially responsible manner?",
+          "Is the strategy resulting in the development of additional competitive capabilities?",
+          "Is the strategy well-matched to the company’s situation, helping the company achieve a sustainable competitive advantage, and resulting in better company performance?"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "The strategic management process is shaped by:",
+        "options": [
+          "management’s strategic vision, strategic and financial objectives, and strategy.",
+          "the decisions made by the compensation and audit committees of the board of directors.",
+          "external factors such as the industry’s economic and competitive conditions and internal factors such as the company’s collection of resources and capabilities.",
+          "a company’s customer value proposition and profit formula."
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Which one of the following is not an accurate attribute of an organization’s strategic vision?",
+        "options": [
+          "A clearly articulated view of “where we are going”",
+          "Describing the company’s future product-customer-market-technology focus",
+          "Pointing an organization in a particular direction and charting a strategic path for it to follow",
+          "Outlining how the company intends to implement and execute its business model"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "The difference between the concept of a company mission statement and the concept of a strategic vision is that:",
+        "options": [
+          "a mission statement typically concerns a company’s present business scope (“who we are and what we do”) whereas the principal concern of a strategic vision is with the company’s future business scope (long term direction and future product-customer-market-technology focus).",
+          "the mission is to make a profit, whereas a strategic vision concerns how to attract customers.",
+          "a mission statement deals with what to accomplish on behalf of shareholders and a strategic vision concerns what to accomplish on behalf of customers.",
+          "a mission concerns what to do to achieve short-run objectives and a strategic vision concerns what to do to achieve long-run performance targets."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "A balanced scorecard that includes both strategic and financial performance targets is a conceptually strong approach for judging a company’s overall performance because:",
+        "options": [
+          "financial performance measures are lagging indicators that reflect the results of past decisions and organizational activities whereas strategic performance measures are leading indicators of a company’s future financial performance.",
+          "it entails putting equal emphasis on good strategy execution and good business model execution.",
+          "a balanced scorecard approach pushes managers to avoid setting objectives that reflect the results of past decisions and organizational activities and, instead, to set objectives that will serve as leading indicators of a company’s future financial performance.",
+          "it assists managers in putting roughly equal emphasis on short-term and long-term performance targets."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Corporate strategy:",
+        "options": [
+          "is primarily concerned with strengthening a company’s market position and building competitive advantage.",
+          "is subject to being changed much less frequently than either a company’s objectives or its mission statement.",
+          "should be based on a flexible strategic vision and mission.",
+          "ensures consistency in strategic approach among businesses of a diversified, multibusiness corporation."
+        ],
+        "answer": 3
+      },
+      {
+        "q": "The costs incurred when ethical wrongdoing is done fall into three specific categories and include all except:",
+        "options": [
+          "intangible costs such as legal and investigative costs incurred by the company.",
+          "internal administrative costs associated with ensuring future compliance.",
+          "intangible costs such as customer defections.",
+          "less visible costs such as costs of complying with often harsher government regulation."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Which of the following is not generally on a company’s menu of actions to consider in crafting a strategy of social responsibility?",
+        "options": [
+          "Actions to ensure that the company operates in an honorable and ethical manner",
+          "Actions to build a workforce that is diverse with respect to gender, race, national origin, and perhaps other personal characteristics",
+          "Actions to look out exclusively for the best interests of shareholders",
+          "Actions to protect or enhance the environment (apart from what is required by governmental authorities)"
+        ],
+        "answer": 2
+      },
+      {
+        "q": "Good corporate citizens:",
+        "options": [
+          "go beyond meeting society’s expectations for ethical strategies and business behavior by fostering social benefit and balancing the interests of all.",
+          "are active participants in the political process.",
+          "identify up-and-coming managers who have a future in local- or state-level politics.",
+          "create a democratic workplace whereby the voices of lower-level employees are heard through representation on the board of directors."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Environmental sustainability involves:",
+        "options": [
+          "a corporate commitment to go beyond society’s expectations for ethical strategies and business behavior to addressing the unmet noneconomic needs of society.",
+          "striking a balance between (1) the economic responsibility to reward shareholders with profits, (2) the legal responsibility to follow the laws in countries where it operates, (3) the ethical responsibility to abide by society’s moral norms, and (4) the discretionary philanthropic responsibility to contribute to the noneconomic needs of society.",
+          "deliberate actions to protect the environment and provide for the longevity of resources, maintain ecological support systems for future generations, and guard against the ultimate endangerment of the planet.",
+          "developing strategies that yield a sustainable competitive advantage that will allow the company to be sustainable for the long term."
+        ],
+        "answer": 2
+      },
+      {
+        "q": "The competitive moves and business approaches a company’s management is using to grow the business, compete successfully, attract and please customers, conduct operations, respond to changing economic and market conditions, and achieve organizational objectives is referred to as its:",
+        "options": [
+          "strategy.",
+          "mission statement.",
+          "strategic intent.",
+          "business model."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "A company’s strategy is most accurately defined as:",
+        "options": [
+          "management’s approaches to building revenues, controlling costs, and generating an attractive profit.",
+          "management’s game plan for growing the business, attracting and pleasing customers, conducting operations, and achieving financial and market performance objectives.",
+          "management’s concept of “where we are headed.”",
+          "the business model that a company’s board of directors has approved for outcompeting rivals and making the company profitable."
+        ],
+        "answer": 1
+      },
+      {
+        "q": "A company’s strategic vision concerns:",
+        "options": [
+          "a company’s directional path and future product-customer-market-technology focus.",
+          "why the company does certain things in trying to please its customers.",
+          "management’s story line of how it intends to make a profit with the chosen strategy.",
+          "“who we are and what we do.”"
+        ],
+        "answer": 0
+      },
+      {
+        "q": "A company’s mission statement should be sufficiently descriptive and include which of the following?",
+        "options": [
+          "Identify the company’s services and products to give the company its own identity",
+          "Relate to the buyer’s needs that the company seeks to satisfy",
+          "Identify the customer or market that the company intends to serve",
+          "All of the above"
+        ],
+        "answer": 3
+      },
+      {
+        "q": "Crafting strategy requires:",
+        "options": [
+          "a collaborative effort that includes managers in various position at various organizational levels.",
+          "executive management involvement only.",
+          "participation by all employees.",
+          "a collaborative effort between the CEO and board members only."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "Business strategy concerns:",
+        "options": [
+          "strengthening the company’s market position and building competitive advantage.",
+          "ensuring consistency in strategic approach among the businesses of a diversified company.",
+          "selecting a business model to use in pursuing business objectives.",
+          "selecting a set of financial and strategic objectives for a particular line of business."
+        ],
+        "answer": 0
+      },
+      {
+        "q": "In a single-business company, the strategy-making hierarchy consists of:",
+        "options": [
+          "business strategy, divisional strategies, and departmental strategies.",
+          "business strategy, functional strategies, and operating strategies.",
+          "business strategy and operating strategy.",
+          "managerial strategy, business strategy, and divisional strategies."
+        ],
+        "answer": 1
+      }
+    ];
+    // =========================================================================
+    // KẾT THÚC KHỐI DỮ LIỆU NHÚNG
+    // =========================================================================
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+    const THEME_KEY = 'offline_quiz_theme_v1';
+
+    // Pattern nhận diện các đáp án cần giữ cố định ở vị trí cuối cùng khi xáo trộn
+    const PIN_LAST_REGEX = /^(all of (these|the above)|none of (these|the above)|tất cả đều (đúng|sai)|cả .* đều (đúng|sai))\.?$/i;
+
+    const app = {
+      title: QUIZ_TITLE,
+      questions: normalizeQuestions(EMBEDDED_QUESTIONS),
+      view: 'setup', // 'setup' | 'quiz' | 'checkpoint' | 'results'
+      settings: {
+        shuffleQuestions: true,
+        shuffleOptions: true,
+        checkpointInterval: 5
+      },
+      session: null,
+      timerInterval: null
+    };
+
+    // Chuẩn hóa mảng câu hỏi và gán ID duy nhất
+    function normalizeQuestions(list) {
+      return list
+        .filter(item => item && typeof item.q === 'string' && Array.isArray(item.options) && item.options.length >= 2 && typeof item.answer === 'number')
+        .map((item, idx) => ({
+          id: idx,
+          q: item.q.trim(),
+          options: item.options.map(o => String(o).trim()),
+          answer: item.answer
+        }));
+    }
+
+    function getBestScoreKey() {
+      return 'offline_quiz_best_' + app.title.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    }
+
+    function getBestScore() {
+      try {
+        const val = localStorage.getItem(getBestScoreKey());
+        return val !== null ? parseInt(val, 10) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveBestScore(pct) {
+      try {
+        const current = getBestScore();
+        if (current === null || pct > current) {
+          localStorage.setItem(getBestScoreKey(), String(pct));
+        }
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Xáo trộn đáp án thông minh: giữ cố định các đáp án "All of these / All of the above..." ở cuối
+    function prepareOptions(question, shouldShuffle) {
+      const mapped = question.options.map((text, origIdx) => ({ text, origIdx }));
+      if (!shouldShuffle) return mapped;
+
+      const pinned = [];
+      const movable = [];
+      mapped.forEach(opt => {
+        if (PIN_LAST_REGEX.test(opt.text.trim())) {
+          pinned.push(opt);
+        } else {
+          movable.push(opt);
+        }
+      });
+      return [...shuffleArray(movable), ...pinned];
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function showToast(msg) {
+      const existing = document.querySelector('.toast');
+      if (existing) existing.remove();
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // VIEW MANAGEMENT & THEME
+    // =========================================================================
+    function switchView(name) {
+      app.view = name;
+      ['setup', 'quiz', 'checkpoint', 'results'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
+      });
+      const showQuit = (name === 'quiz' || name === 'checkpoint');
+      document.getElementById('btn-header-quit').classList.toggle('hidden', !showQuit);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? (saved === 'dark') : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function renderSetupScreen() {
+      stopTimer();
+      document.getElementById('header-title').textContent = app.title;
+      document.getElementById('setup-title').textContent = app.title;
+      document.getElementById('setup-count').textContent = app.questions.length;
+      document.title = `${app.title} — Luyện Trắc Nghiệm Offline`;
+
+      const best = getBestScore();
+      const bestChip = document.getElementById('setup-best-chip');
+      if (best !== null) {
+        bestChip.classList.remove('hidden');
+        document.getElementById('setup-best-val').textContent = `${best}%`;
+      } else {
+        bestChip.classList.add('hidden');
+      }
+      switchView('setup');
+    }
+
+    // =========================================================================
+    // TIMER
+    // =========================================================================
+    function startTimer() {
+      stopTimer();
+      app.timerInterval = setInterval(() => {
+        if (!app.session) return;
+        const sec = Math.floor((Date.now() - app.session.startTime) / 1000);
+        document.getElementById('stat-timer').textContent = formatTime(sec);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (app.timerInterval) {
+        clearInterval(app.timerInterval);
+        app.timerInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // QUIZ ENGINE (MAIN FLOW + CHECKPOINT RETRY UNTIL CORRECT)
+    // =========================================================================
+    function startQuiz(customPool = null, isWrongOnlyMode = false) {
+      app.settings.shuffleQuestions = document.getElementById('opt-shuffle-q').checked;
+      app.settings.shuffleOptions = document.getElementById('opt-shuffle-a').checked;
+      app.settings.checkpointInterval = parseInt(document.getElementById('opt-checkpoint').value, 10) || 0;
+
+      let pool = customPool ? [...customPool] : [...app.questions];
+      if (pool.length === 0) {
+        showToast('Không có câu hỏi để bắt đầu.');
+        return;
+      }
+      if (app.settings.shuffleQuestions) {
+        pool = shuffleArray(pool);
+      }
+
+      app.session = {
+        isWrongOnlyMode,
+        mainQueue: pool,
+        mainIndex: 0,
+        answeredInBatch: 0,
+        batchWrong: [],
+
+        inReview: false,
+        reviewQueue: [],
+        reviewTotalInitial: 0,
+        reviewCleared: 0,
+
+        correctFirstTry: 0,
+        wrongFirstTry: 0,
+        streak: 0,
+        wrongRecords: [], // { question, chosenOrigIdx }
+
+        currentOptions: [],
+        isAnswered: false,
+        startTime: Date.now()
+      };
+
+      document.getElementById('stat-timer').textContent = '00:00';
+      startTimer();
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    function getActiveQuestion() {
+      const s = app.session;
+      return s.inReview ? s.reviewQueue[0] : s.mainQueue[s.mainIndex];
+    }
+
+    function renderQuestion() {
+      const s = app.session;
+      const question = getActiveQuestion();
+      if (!question) {
+        finishQuiz();
+        return;
+      }
+
+      s.isAnswered = false;
+      s.currentOptions = prepareOptions(question, app.settings.shuffleOptions);
+
+      // Update top progress & badges
+      const totalMain = s.mainQueue.length;
+      const progressFill = document.getElementById('quiz-progress-fill');
+      const reviewBadge = document.getElementById('quiz-review-badge');
+      const reviewStrip = document.getElementById('review-strip');
+      const card = document.getElementById('question-card');
+
+      if (s.inReview) {
+        const remaining = s.reviewQueue.length;
+        const pct = Math.round((s.reviewCleared / Math.max(1, s.reviewTotalInitial)) * 100);
+        document.getElementById('quiz-progress-label').textContent = `Ôn câu sai (còn ${remaining} câu)`;
+        progressFill.style.width = `${pct}%`;
+        progressFill.classList.add('review-mode');
+        reviewBadge.classList.remove('hidden');
+        reviewStrip.classList.remove('hidden');
+        document.getElementById('review-strip-text').textContent =
+          `Vòng ôn lại câu sai — Còn ${remaining} câu cần trả lời đúng để tiếp tục`;
+        card.classList.add('review-border');
+      } else {
+        const currentNum = s.mainIndex + 1;
+        const pct = Math.round((s.mainIndex / totalMain) * 100);
+        document.getElementById('quiz-progress-label').textContent = `Câu ${currentNum} / ${totalMain}`;
+        progressFill.style.width = `${pct}%`;
+        progressFill.classList.remove('review-mode');
+        reviewBadge.classList.add('hidden');
+        reviewStrip.classList.add('hidden');
+        card.classList.remove('review-border');
+      }
+
+      document.getElementById('stat-correct').textContent = s.correctFirstTry;
+      document.getElementById('stat-wrong').textContent = s.wrongFirstTry;
+      document.getElementById('stat-streak').textContent = s.streak;
+
+      // Render question & options
+      document.getElementById('question-text').textContent = question.q;
+      const listEl = document.getElementById('options-list');
+      listEl.innerHTML = s.currentOptions.map((opt, idx) => `
+        <button type="button" class="option-btn" data-idx="${idx}" data-orig="${opt.origIdx}">
+          <span class="option-key">${LETTERS[idx] || (idx + 1)}</span>
+          <span>${escapeHtml(opt.text)}</span>
+        </button>
+      `).join('');
+
+      listEl.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          handleSelectOption(parseInt(btn.dataset.orig, 10));
+        });
+      });
+
+      document.getElementById('feedback-bar').classList.add('hidden');
+    }
+
+    function handleSelectOption(chosenOrigIdx) {
+      const s = app.session;
+      if (!s || s.isAnswered) return;
+      s.isAnswered = true;
+
+      const question = getActiveQuestion();
+      const isCorrect = (chosenOrigIdx === question.answer);
+
+      if (!s.inReview) {
+        if (isCorrect) {
+          s.correctFirstTry++;
+          s.streak++;
+        } else {
+          s.wrongFirstTry++;
+          s.streak = 0;
+          s.batchWrong.push(question);
+          s.wrongRecords.push({ question, chosenOrigIdx });
+        }
+      } else {
+        // Trong vòng ôn: nếu đúng thì loại khỏi hàng đợi, nếu sai thì đẩy về cuối hàng đợi để làm lại
+        const currentQ = s.reviewQueue.shift();
+        if (isCorrect) {
+          s.reviewCleared++;
+          s.streak++;
+        } else {
+          s.streak = 0;
+          s.reviewQueue.push(currentQ);
+        }
+      }
+
+      // Cập nhật số liệu live
+      document.getElementById('stat-correct').textContent = s.correctFirstTry;
+      document.getElementById('stat-wrong').textContent = s.wrongFirstTry;
+      document.getElementById('stat-streak').textContent = s.streak;
+
+      // Tô màu đáp án
+      let correctLetter = '';
+      document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        const orig = parseInt(btn.dataset.orig, 10);
+        if (orig === question.answer) {
+          btn.classList.add('is-correct');
+          correctLetter = LETTERS[idx] || (idx + 1);
+        } else if (orig === chosenOrigIdx && !isCorrect) {
+          btn.classList.add('is-wrong');
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      });
+
+      // Hiện thanh phản hồi
+      const fbBar = document.getElementById('feedback-bar');
+      const fbMsg = document.getElementById('feedback-msg');
+      fbBar.classList.remove('hidden', 'ok', 'err');
+      if (isCorrect) {
+        fbBar.classList.add('ok');
+        fbMsg.textContent = s.inReview
+          ? 'Chính xác! Bạn đã vượt qua câu này.'
+          : 'Chính xác! Làm tốt lắm.';
+      } else {
+        fbBar.classList.add('err');
+        fbMsg.textContent = s.inReview
+          ? `Chưa đúng (Đáp án: ${correctLetter}). Câu này sẽ được hỏi lại ở cuối vòng ôn.`
+          : `Chưa chính xác. Đáp án đúng là ${correctLetter}.`;
+      }
+    }
+
+    function nextStep() {
+      const s = app.session;
+      if (!s || !s.isAnswered) return;
+
+      if (s.inReview) {
+        if (s.reviewQueue.length === 0) {
+          s.inReview = false;
+          if (s.mainIndex >= s.mainQueue.length) {
+            finishQuiz();
+            return;
+          }
+          showToast('Đã hoàn thành vòng ôn câu sai! Tiếp tục bài làm.');
+        }
+        renderQuestion();
+        return;
+      }
+
+      // Tiến tới câu tiếp theo trong luồng chính
+      s.mainIndex++;
+      s.answeredInBatch++;
+
+      const interval = app.settings.checkpointInterval;
+      const reachedInterval = interval > 0 && s.answeredInBatch >= interval;
+      const reachedEnd = s.mainIndex >= s.mainQueue.length;
+
+      // Nếu đạt mốc N câu (và chưa phải câu cuối cùng) mà có câu sai -> mở màn hình chuyển tiếp vòng ôn
+      if (reachedInterval && !reachedEnd && s.batchWrong.length > 0) {
+        s.answeredInBatch = 0;
+        const count = s.batchWrong.length;
+        document.getElementById('checkpoint-title').textContent = `Vòng ôn lại câu sai (${count} câu)`;
+        document.getElementById('checkpoint-desc').textContent =
+          `Bạn có ${count} câu trả lời sai trong đợt vừa rồi. Hãy làm lại cho đến khi chọn đúng toàn bộ trước khi tiếp tục luồng câu hỏi chính.`;
+        switchView('checkpoint');
+        return;
+      }
+
+      if (reachedInterval) {
+        s.answeredInBatch = 0;
+      }
+
+      if (reachedEnd) {
+        finishQuiz();
+        return;
+      }
+
+      renderQuestion();
+    }
+
+    function startCheckpointRound() {
+      const s = app.session;
+      if (!s || s.batchWrong.length === 0) return;
+      s.inReview = true;
+      s.reviewQueue = shuffleArray(s.batchWrong);
+      s.reviewTotalInitial = s.reviewQueue.length;
+      s.reviewCleared = 0;
+      s.batchWrong = [];
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // RESULTS SCREEN
+    // =========================================================================
+    function finishQuiz() {
+      stopTimer();
+      const s = app.session;
+      const total = s.mainQueue.length;
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - s.startTime) / 1000));
+      const pct = total > 0 ? Math.round((s.correctFirstTry / total) * 100) : 0;
+
+      if (!s.isWrongOnlyMode) {
+        saveBestScore(pct);
+      }
+      const best = getBestScore();
+
+      document.getElementById('res-pct').textContent = `${pct}%`;
+      document.getElementById('res-score').textContent = `${s.correctFirstTry}/${total}`;
+      document.getElementById('res-acc').textContent = `${pct}%`;
+      document.getElementById('res-time').textContent = formatTime(elapsedSec);
+      document.getElementById('res-best').textContent = best !== null ? `${best}%` : `${pct}%`;
+
+      document.getElementById('res-sub').textContent = s.isWrongOnlyMode
+        ? `${app.title} (Chế độ làm lại câu sai)`
+        : app.title;
+
+      const heading = document.getElementById('res-heading');
+      if (pct === 100) heading.textContent = 'Xuất sắc! Bạn đã đúng 100%!';
+      else if (pct >= 80) heading.textContent = 'Rất tốt! Gần đạt điểm tuyệt đối rồi!';
+      else if (pct >= 50) heading.textContent = 'Khá tốt! Hãy ôn kỹ các câu sai bên dưới nhé.';
+      else heading.textContent = 'Cố lên! Làm lại vài lượt sẽ nhớ rất nhanh.';
+
+      // Nút làm lại các câu bị sai
+      const btnRetryWrong = document.getElementById('btn-retry-wrong');
+      if (s.wrongRecords.length > 0) {
+        btnRetryWrong.classList.remove('hidden');
+        btnRetryWrong.textContent = `Làm lại ${s.wrongRecords.length} câu bị sai`;
+      } else {
+        btnRetryWrong.classList.add('hidden');
+      }
+
+      // Danh sách câu sai
+      const wrongListEl = document.getElementById('wrong-review-list');
+      if (s.wrongRecords.length === 0) {
+        wrongListEl.innerHTML = `<div class="perfect-box">Tuyệt vời! Bạn không trả lời sai câu nào trong lượt này.</div>`;
+      } else {
+        wrongListEl.innerHTML = s.wrongRecords.map((rec, i) => `
+          <div class="wrong-item">
+            <div class="wrong-item-q">${i + 1}. ${escapeHtml(rec.question.q)}</div>
+            <div class="wrong-item-ans">
+              <div class="ans-user"><strong>Bạn chọn:</strong> ${escapeHtml(rec.question.options[rec.chosenOrigIdx])}</div>
+              <div class="ans-right"><strong>Đáp án đúng:</strong> ${escapeHtml(rec.question.options[rec.question.answer])}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      switchView('results');
+    }
+
+    // =========================================================================
+    // LOAD EXTERNAL JSON FILE (OPTIONAL SECONDARY FEATURE)
+    // =========================================================================
+    function handleExternalJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error('Invalid format');
+          const normalized = normalizeQuestions(parsed);
+          if (normalized.length === 0) {
+            showToast('File JSON không có câu hỏi hợp lệ nào.');
+            return;
+          }
+          app.title = file.name.replace(/\.json$/i, '');
+          app.questions = normalized;
+          renderSetupScreen();
+          showToast(`Đã nạp thành công ${normalized.length} câu hỏi!`);
+        } catch (err) {
+          showToast('File JSON không đúng định dạng chuẩn.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderSetupScreen();
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+      document.getElementById('btn-brand-home').addEventListener('click', renderSetupScreen);
+      document.getElementById('btn-header-quit').addEventListener('click', renderSetupScreen);
+
+      document.getElementById('btn-start').addEventListener('click', () => startQuiz(null, false));
+      document.getElementById('btn-next').addEventListener('click', nextStep);
+      document.getElementById('btn-start-checkpoint').addEventListener('click', startCheckpointRound);
+
+      document.getElementById('btn-retry-wrong').addEventListener('click', () => {
+        if (!app.session || app.session.wrongRecords.length === 0) return;
+        const missedQuestions = app.session.wrongRecords.map(r => r.question);
+        startQuiz(missedQuestions, true);
+      });
+
+      document.getElementById('btn-replay-all').addEventListener('click', () => startQuiz(null, false));
+      document.getElementById('btn-back-setup').addEventListener('click', renderSetupScreen);
+
+      // Nạp file JSON phụ
+      const jsonInput = document.getElementById('json-file-input');
+      document.getElementById('btn-load-json').addEventListener('click', () => jsonInput.click());
+      jsonInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) {
+          handleExternalJson(e.target.files[0]);
+          jsonInput.value = '';
+        }
+      });
+
+      // Phím tắt bàn phím
+      document.addEventListener('keydown', (e) => {
+        if (app.view === 'checkpoint') {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            startCheckpointRound();
+          }
+          return;
+        }
+
+        if (app.view !== 'quiz' || !app.session) return;
+
+        const key = e.key.toLowerCase();
+        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+
+        if (key in keyMap && !app.session.isAnswered) {
+          const idx = keyMap[key];
+          if (app.session.currentOptions[idx]) {
+            e.preventDefault();
+            handleSelectOption(app.session.currentOptions[idx].origIdx);
+          }
+          return;
+        }
+
+        if ((e.key === 'Enter' || e.key === ' ') && app.session.isAnswered) {
+          e.preventDefault();
+          nextStep();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

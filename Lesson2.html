@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Bank SM - Lesson 2</title>
+  <style>
+    /* =========================================================================
+       CSS VARIABLES & THEME (LIGHT / DARK MODE)
+       ========================================================================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-hover: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+
+      --danger: #e11d48;
+      --danger-bg: #fff1f2;
+      --danger-border: #f43f5e;
+
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #f59e0b;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    html.dark {
+      --bg-page: #0b1120;
+      --bg-card: #111827;
+      --bg-subtle: #1e293b;
+      --bg-hover: #334155;
+      --border: #1f2937;
+      --border-strong: #334155;
+      --text-main: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+
+      --success: #34d399;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --success-border: #10b981;
+
+      --danger: #fb7185;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: #f43f5e;
+
+      --amber: #fbbf24;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: #f59e0b;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =========================================================================
+       RESET & BASE TYPOGRAPHY
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       LAYOUT & HEADER
+       ========================================================================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #8b5cf6);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .main-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* =========================================================================
+       CARDS & COMMON UI ELEMENTS
+       ========================================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 28px;
+      animation: fadeUp 0.22s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+    .btn-amber:hover { filter: brightness(1.06); }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { background: var(--bg-hover); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+    }
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+    .btn-icon:hover {
+      background: var(--bg-hover);
+      color: var(--text-main);
+    }
+
+    .btn-full { width: 100%; }
+
+    /* =========================================================================
+       START / SETUP SCREEN
+       ========================================================================= */
+    .setup-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .setup-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .setup-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .meta-chip.best {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .settings-list {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 22px 0 24px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 0;
+    }
+
+    .setting-row + .setting-row {
+      border-top: 1px solid var(--border);
+    }
+
+    .setting-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .setting-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--border-strong);
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    .switch input:checked + .slider { background-color: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .select-input {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      outline: none;
+    }
+    .select-input:focus { border-color: var(--primary); }
+
+    .setup-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       QUIZ RUNNER SCREEN
+       ========================================================================= */
+    .quiz-topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quiz-stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .progress-counter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-main);
+    }
+
+    .mode-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .live-metrics {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .metric-ok { color: var(--success); }
+    .metric-err { color: var(--danger); }
+    .metric-streak { color: var(--amber); }
+    .metric-time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #8b5cf6);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .progress-fill.review-mode {
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+    }
+
+    /* Question Card */
+    .question-card.review-border {
+      border-color: var(--amber-border);
+    }
+
+    .review-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--text-main);
+      margin-bottom: 22px;
+      word-break: break-word;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) .option-key {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-btn.is-correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--success-border);
+      color: #fff;
+    }
+
+    .option-btn.is-wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+    .option-btn.is-wrong .option-key {
+      background: var(--danger-border);
+      color: #fff;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* Feedback & Next Row */
+    .feedback-bar {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-bar.ok {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+    }
+
+    .feedback-bar.err {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+
+    /* =========================================================================
+       CHECKPOINT TRANSITION SCREEN
+       ========================================================================= */
+    .checkpoint-card {
+      text-align: center;
+      border: 2px solid var(--amber-border);
+      padding: 36px 28px;
+    }
+
+    .checkpoint-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .checkpoint-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+
+    .checkpoint-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      max-width: 480px;
+      margin: 0 auto 24px;
+    }
+
+    /* =========================================================================
+       RESULTS SCREEN
+       ========================================================================= */
+    .results-hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      border: 6px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-circle-pct {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-circle-lbl {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-box-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .stat-box-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .results-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .results-actions .btn {
+      flex: 1 1 200px;
+    }
+
+    .review-section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .wrong-item {
+      border: 1px solid var(--danger-border);
+      background: var(--danger-bg);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .wrong-item-q {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .wrong-item-ans {
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .ans-user { color: var(--danger); margin-bottom: 4px; }
+    .ans-right { color: var(--success); }
+
+    .perfect-box {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      background: var(--text-main);
+      color: var(--bg-card);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      animation: fadeUp 0.2s ease-out;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .card { padding: 20px 16px; }
+      .setup-title { font-size: 1.35rem; }
+      .question-text { font-size: 1.05rem; }
+      .option-btn { padding: 13px 14px; font-size: 0.93rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="header">
+    <div class="header-inner">
+      <button id="btn-brand-home" class="brand" title="Quay về màn hình cài đặt">
+        <span class="brand-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </span>
+        <span id="header-title">Test Bank SM - Lesson 2</span>
+      </button>
+
+      <div class="header-actions">
+        <button id="btn-header-quit" class="btn btn-ghost hidden" title="Quay về cài đặt">Thoát</button>
+        <button id="btn-theme-toggle" class="btn btn-icon" aria-label="Đổi chế độ Sáng/Tối" title="Đổi chế độ Sáng/Tối">
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ==================== VIEW 1: SETUP / READY SCREEN ==================== -->
+    <section id="view-setup" class="card">
+      <div class="setup-header">
+        <div class="badge-pill">100% Offline • Sẵn sàng làm bài</div>
+        <h1 id="setup-title" class="setup-title">Test Bank SM - Lesson 2</h1>
+        <div class="setup-meta">
+          <span class="meta-chip">Tổng số: <span id="setup-count">23</span> câu hỏi</span>
+          <span id="setup-best-chip" class="meta-chip best hidden">Điểm cao nhất: <span id="setup-best-val">0%</span></span>
+        </div>
+      </div>
+
+      <div class="settings-list">
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Xáo trộn thứ tự câu hỏi</div>
+            <div class="setting-desc">Ngẫu nhiên hóa vị trí các câu mỗi lượt làm bài</div>
+          </div>
+          <label class="switch">
+            <input id="opt-shuffle-q" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Xáo trộn thứ tự đáp án</div>
+            <div class="setting-desc">Tự động giữ cố định các đáp án như "All of these", "All of the above" ở cuối</div>
+          </div>
+          <label class="switch">
+            <input id="opt-shuffle-a" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Ôn lại câu sai giữa chừng</div>
+            <div class="setting-desc">Tự động mở vòng gỡ điểm cho các câu vừa làm sai</div>
+          </div>
+          <select id="opt-checkpoint" class="select-input">
+            <option value="5" selected>Sau mỗi 5 câu</option>
+            <option value="10">Sau mỗi 10 câu</option>
+            <option value="15">Sau mỗi 15 câu</option>
+            <option value="0">Tắt</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-full">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        Bắt đầu làm bài
+      </button>
+
+      <div class="setup-footer">
+        <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
+        <button id="btn-load-json" class="btn btn-ghost">Nạp file .json khác</button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ RUNNER ==================== -->
+    <section id="view-quiz" class="hidden">
+      <div class="quiz-topbar">
+        <div class="quiz-stats-row">
+          <div class="progress-counter">
+            <span id="quiz-progress-label">Câu 1 / 23</span>
+            <span id="quiz-review-badge" class="mode-tag hidden">Vòng ôn câu sai</span>
+          </div>
+          <div class="live-metrics">
+            <span class="metric-ok" title="Số câu đúng">✓ <span id="stat-correct">0</span></span>
+            <span class="metric-err" title="Số câu sai">✕ <span id="stat-wrong">0</span></span>
+            <span class="metric-streak" title="Chuỗi đúng liên tiếp">🔥 <span id="stat-streak">0</span></span>
+            <span class="metric-time" title="Thời gian làm bài">⏱ <span id="stat-timer">00:00</span></span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="quiz-progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div id="question-card" class="card question-card">
+        <div id="review-strip" class="review-strip hidden">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span id="review-strip-text">Vòng ôn lại câu sai — Cần trả lời đúng để tiếp tục</span>
+        </div>
+
+        <h2 id="question-text" class="question-text"></h2>
+        <div id="options-list" class="options-list"></div>
+
+        <div id="feedback-bar" class="feedback-bar hidden">
+          <span id="feedback-msg"></span>
+          <button id="btn-next" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.9rem;">
+            Câu tiếp theo →
+          </button>
+        </div>
+      </div>
+
+      <p class="shortcut-hint">
+        Phím tắt: <kbd>1</kbd>–<kbd>4</kbd> hoặc <kbd>A</kbd>–<kbd>D</kbd> để chọn đáp án • <kbd>Enter</kbd> hoặc <kbd>Space</kbd> để qua câu tiếp
+      </p>
+    </section>
+
+    <!-- ==================== VIEW 3: CHECKPOINT TRANSITION ==================== -->
+    <section id="view-checkpoint" class="card checkpoint-card hidden">
+      <div class="checkpoint-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+      </div>
+      <h2 id="checkpoint-title" class="checkpoint-title">Vòng ôn lại câu sai (0 câu)</h2>
+      <p id="checkpoint-desc" class="checkpoint-desc">
+        Bạn vừa trả lời sai một vài câu trong đợt vừa rồi. Hãy làm lại cho đến khi chọn đúng toàn bộ để ghi nhớ chắc chắn trước khi tiếp tục!
+      </p>
+      <button id="btn-start-checkpoint" class="btn btn-amber">
+        Bắt đầu ôn ngay →
+      </button>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULTS SCREEN ==================== -->
+    <section id="view-results" class="card hidden">
+      <div class="results-hero">
+        <div class="score-circle">
+          <span id="res-pct" class="score-circle-pct">0%</span>
+          <span class="score-circle-lbl">Chính xác</span>
+        </div>
+        <h2 id="res-heading" class="setup-title" style="font-size: 1.45rem;">Hoàn thành bài luyện tập!</h2>
+        <p id="res-sub" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-box-label">Điểm lần đầu</div>
+          <div id="res-score" class="stat-box-value">0/23</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Chính xác</div>
+          <div id="res-acc" class="stat-box-value">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Thời gian</div>
+          <div id="res-time" class="stat-box-value">00:00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Điểm cao nhất</div>
+          <div id="res-best" class="stat-box-value">0%</div>
+        </div>
+      </div>
+
+      <div class="results-actions">
+        <button id="btn-retry-wrong" class="btn btn-amber hidden">
+          Làm lại 0 câu bị sai
+        </button>
+        <button id="btn-replay-all" class="btn btn-primary">
+          Replay (Làm lại toàn bộ)
+        </button>
+        <button id="btn-back-setup" class="btn btn-secondary">
+          Quay về cài đặt
+        </button>
+      </div>
+
+      <div class="review-section-title">Chi tiết các câu trả lời sai</div>
+      <div id="wrong-review-list"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // DỮ LIỆU CÂU HỎI NHÚNG SẴN (BẠN CÓ THỂ DÁN FILE JSON KHÁC VÀO ĐÂY ĐỂ ĐỔI ĐỀ)
+    // =========================================================================
+    const QUIZ_TITLE = "Test Bank SM - Lesson 2";
+    const EMBEDDED_QUESTIONS = [
+  {
+    "q": "A company’s “macro-environment” refers to:",
+    "options": [
+      "the industry and competitive arena in which the company operates.",
+      "general economic conditions plus the factors driving change in the markets being served.",
+      "all the relevant forces and factors outside a company’s boundaries–general economic conditions, population demographics, societal values and lifestyles, technological factors, and governmental legislation and regulation.",
+      "the competitive market environment that exists between a company and its competitors."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Which one of the following is not part of a company’s macro-environment?",
+    "options": [
+      "Conditions in the economy at large",
+      "Population demographics and societal values and lifestyles",
+      "Governmental regulations and legislation",
+      "The company’s resource strengths, resource weaknesses, and competitive capabilities"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Which of the following is not a major question to ask in thinking strategically about industry and competitive conditions in a given industry?",
+    "options": [
+      "How many companies in the industry have good track records for revenue growth and profitability?",
+      "What strategic moves are rivals likely to make next?",
+      "What are the key factors for future competitive success?",
+      "Does the outlook for the industry offer good prospects for profitability?"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Thinking strategically about industry and competitive conditions in a given industry involves evaluating such considerations as:",
+    "options": [
+      "the forces driving change in the industry.",
+      "the dominant economic features of the industry in which the company operates.",
+      "the kinds and strengths of competitive forces industry members are facing.",
+      "All of the above"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Which of the following is not a relevant consideration in identifying an industry’s dominant economic features?",
+    "options": [
+      "Market size and growth rate, the geographic scope of competitive rivalry, and demand-supply conditions",
+      "How many strategic groups the industry has and which ones are most profitable and least profitable",
+      "The number and sizes of buyers, the number of rivals, and the pace of product innovation",
+      "The pace of technological change"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "The state of competition in an industry is a function of:",
+    "options": [
+      "the competitive pressures associated with rivalry among competing sellers to attract customers.",
+      "competitive pressures coming from the attempts of companies in other industries attempting to win buyers over to their substitute products.",
+      "competitive pressures associated with the threat of new entrants into the marketplace.",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The nature and strength of the competitive forces that prevail in an industry is generally a joint product of the:",
+    "options": [
+      "pressures associated with rivalry among sellers to attract buyer patronage.",
+      "threat that firms outside the industry will decide to enter the market.",
+      "attempts of companies in other industries to win buyers over to their own substitute products.",
+      "All of these"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Which of the following is not one of the five typical sources of competitive pressures?",
+    "options": [
+      "The power and influence of industry driving forces",
+      "The bargaining power of suppliers and seller-supplier collaboration",
+      "The threat of new entrants into the market",
+      "The attempts of companies in other industries to win customers over to their own substitute products"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Whether buyer bargaining power poses a strong or weak source of competitive pressure on industry members depends in part on:",
+    "options": [
+      "whether most buyers possess roughly equal or varying degrees of bargaining power.",
+      "how many buyers are engaged in collaborative partnerships with sellers.",
+      "whether entry barriers are high or low.",
+      "whether buyer demand is strong or declining."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The “driving forces” in an industry:",
+    "options": [
+      "are usually triggered by changing technology or stronger learning/experience curve effects.",
+      "usually are spawned by growing demand for the product, the outbreak of price-cutting, and big reductions in entry barriers.",
+      "are major underlying causes of change in industry and competitive conditions and have the biggest influences in reshaping the industry landscape and altering competitive conditions.",
+      "appear when an industry begins to mature but are seldom present during early stages of the industry life cycle."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Industry conditions change:",
+    "options": [
+      "because of such powerful driving forces as swings in buyer demand, changing interest rates, ups and downs in the economy, and higher/lower entry barriers.",
+      "because of newly emerging industry threats and industry opportunities that alter the composition of the industry’s strategic groups.",
+      "because new industry key success factors emerge.",
+      "because forces create pressures or incentives for industry participants (competitors, customers, suppliers) to alter their actions in important ways."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The steps involved in driving forces analysis are:",
+    "options": [
+      "developing a comprehensive list of all the potential causes of changing industry conditions.",
+      "predicting which new driving forces will emerge next.",
+      "determining which of the five competitive forces is the biggest driver of industry change.",
+      "identifying the driving forces, assessing whether their impact will make the industry more or less attractive, and determining what strategy changes are needed to prepare for the impact of the driving forces."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Driving forces analysis:",
+    "options": [
+      "involves identifying the driving forces, assessing whether their impact will make the industry more or less attractive, and determining what strategy changes a company may need to make to prepare for the impact of the driving forces.",
+      "identifies which strategic group is the most powerful.",
+      "helps managers identify which industry member is likely to become (or remain) the industry leader and why.",
+      "helps managers identify which key success factors are most likely to help their company gain a competitive advantage."
+    ],
+    "answer": 0
+  },
+  {
+    "q": "A strategic group:",
+    "options": [
+      "consists of those industry members that are growing at about the same rate and have similar product line breadth.",
+      "includes all rival firms having comparable profitability.",
+      "is a cluster of industry rivals that have similar competitive approaches and market positions.",
+      "consists of those firms whose market shares are about the same size."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "A strategic group consists of those firms in an industry that:",
+    "options": [
+      "are subject to the same driving forces.",
+      "are placing about the same emphasis on each distribution channel.",
+      "use the same key success factors to differentiate their products.",
+      "employ similar competitive approaches and occupy similar positions in the market."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Which of the following is not an appropriate guideline for developing a strategic group map for a given industry?",
+    "options": [
+      "The variables chosen as axes for the map should indicate big differences in how rivals have positioned themselves to compete in the marketplace.",
+      "The variables chosen as axes for the map can be quantitative, qualitative, or discrete and defined in terms of distinct classes and combinations.",
+      "The variables chosen as axes for the map should be highly correlated.",
+      "Several maps should be drawn if more than one pair of variables can help illuminate differences in the competitive positioning of industry members."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Not all positions on a strategic group map are equally attractive because:",
+    "options": [
+      "entry and exit barriers are different for each strategic group.",
+      "key success factors are usually quite different for differently positioned industry participants.",
+      "small strategic groups are always less profitable than large strategic groups.",
+      "industry driving forces and competitive pressures favor some companies or groups and hurt others and the profit potential of different strategic groups varies because of strengths and weaknesses in each strategic group’s position."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "The payoff of good scouting reports on rivals improves ability to:",
+    "options": [
+      "predict what strategic moves rivals are likely to make next, thereby allowing a company to prepare defensive countermoves and develop strategies to exploit rivals’ missteps.",
+      "determine which rivals are in the best strategic group.",
+      "figure out how many key success factors a rival has.",
+      "determine whether a rival is gaining or losing market share, whether rivals are increasing or decreasing R&D spending, and what new marketing promotions are in the works."
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Having good competitive intelligence about rivals’ strategies, latest actions and announcements, resource strengths and weaknesses, and moves to improve their situation is important because:",
+    "options": [
+      "it identifies who the industry’s current market share leaders are.",
+      "it helps a company to anticipate what moves rivals are likely to make next and to craft its own strategic moves.",
+      "good scouting reports help identify which rival is in which strategic group.",
+      "it enables company managers to determine which rival has the worst strategy and how to avoid making the same strategy mistakes."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "The key success factors in an industry:",
+    "options": [
+      "are the strategy elements, intangible assets, and competitive capabilities that most affect industry members’ abilities to prosper in the marketplace.",
+      "are determined by the industry’s driving forces.",
+      "hinge on how many different strategic groups the industry has.",
+      "depend on how many rivals are trying to move from one strategic group to another."
+    ],
+    "answer": 0
+  },
+  {
+    "q": "An industry’s key success factors:",
+    "options": [
+      "are a function of market share, entry barriers, economies of scale, degree of vertical integration, and industry profitability.",
+      "vary according to whether an industry has high or low long-term attractiveness.",
+      "can be determined through identifying an industry’s dominant economic characteristics, assessing the five competitive forces, considering the impacts of the driving forces, comparing the market positions of industry members, and forecasting the likely next moves of industry rivals.",
+      "can be determined from studying the “winning” strategies of the industry leaders and ruling out as potential key success factors the strategy elements of those firms considered to have “losing” strategies."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Which of the following factors should a company consider when determining if an industry offers good prospects for attractive profits?",
+    "options": [
+      "The industry’s growth potential, whether competition appears destined to become stronger or weaker, how the industry’s driving forces might affect overall industry profitability, the company’s competitive position relative to rivals, and the company’s proficiency in performing industry key success factors",
+      "An assessment of which firms in the industry have the best and worst competitive strategies, whether the number of strategic groups in the industry is increasing or decreasing, and whether economies of scale and experience curve effects are a key success factor",
+      "Whether there are more than five key success factors and more than five barriers to entry",
+      "Constructing a strategic group map and assessing the attractiveness of the competitive position of each strategic group"
+    ],
+    "answer": 0
+  },
+  {
+    "q": "Evaluating whether an industry presents a sufficiently attractive business opportunity usually does not involve a consideration of which of the following factors?",
+    "options": [
+      "The industry’s growth potential",
+      "Whether competitive pressures will likely grow stronger or weaker",
+      "Whether the industry’s future profitability will be favorably or unfavorably affected by the prevailing driving forces",
+      "Whether the industry’s product is strongly or weakly differentiated"
+    ],
+    "answer": 3
+  },
+  {
+    "q": "One important indicator of how well a company’s present strategy is working is whether:",
+    "options": [
+      "it has more core competencies than close rivals.",
+      "its strategy is built around at least two of the industry’s key success factors.",
+      "the company is achieving gains in financial strength.",
+      "it has been able to create new industry demand through the use of a blue ocean strategy."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "Which one of the following is not a reliable measure of how well a company’s current strategy is working?",
+    "options": [
+      "Trends in the company’s sales and earnings growth",
+      "The company’s development of human capital, organizational capital, and information capital",
+      "Changes in the firm’s image and reputation with its customers",
+      "The company’s overall financial strength"
+    ],
+    "answer": 1
+  },
+  {
+    "q": "A resource-based strategy:",
+    "options": [
+      "is often based on cross-department combinations of intellectual capital and expertise.",
+      "uses a company’s valuable and rare resources and competitive capabilities to deliver value to customers that rivals have difficulty matching.",
+      "is typically based on a stand-alone resource strength such as technological expertise.",
+      "refers to a company’s most efficiently executed value-chain activity."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "A resource-based strategy:",
+    "options": [
+      "focuses on exploiting a company’s best-executed operating strategy.",
+      "is based upon efficient performance of the company’s primary value chain activities.",
+      "concentrates on minimizing the costs associated with the design of a product or service.",
+      "attempts to exploit resources in a manner that offers value to customers in ways rivals are unable to match."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "One of the most telling signs of whether a company’s market position is strong or precarious is:",
+    "options": [
+      "whether its product is strongly or weakly differentiated from rivals.",
+      "whether its prices and costs are competitive with those of key rivals.",
+      "whether it has a lower stock price than key rivals.",
+      "the opinions of buyers regarding which seller has the best product quality and customer service."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Two analytical tools useful in determining whether a company’s prices and costs are competitive are:",
+    "options": [
+      "SWOT analysis and key success factor analysis.",
+      "SWOT analysis and benchmarking.",
+      "value chain analysis and benchmarking.",
+      "competitive position assessment and competitive strength assessment."
+    ],
+    "answer": 2
+  },
+  {
+    "q": "The value of doing competitive strength assessment is to:",
+    "options": [
+      "determine how competitively powerful the company’s core competencies are.",
+      "learn if the company’s market opportunities are better than those of its rivals.",
+      "learn whether a company has a distinctive competence.",
+      "learn how the company ranks relative to rivals on each of the important factors that determine market success and ascertain whether the company has a net competitive advantage or disadvantage vis-à-vis key rivals."
+    ],
+    "answer": 3
+  },
+  {
+    "q": "Doing a competitive strength assessment entails:",
+    "options": [
+      "determining whether a company has a cost-effective value chain.",
+      "ranking the company against major rivals on each of the important factors that determine market success and ascertaining whether the company has a net competitive advantage or disadvantage versus major rivals.",
+      "identifying a company’s core competencies and distinctive competencies (if any).",
+      "analyzing whether a company is well positioned to gain market share and be the industry’s profit leader."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Identifying the strategic issues a company faces and compiling a “worry list” of problems and roadblocks is an important component of company situation analysis because:",
+    "options": [
+      "without a precise fix on what problems/issues a company confronts, managers cannot know what the industry’s key success factors are.",
+      "the “worry list” sets the management agenda for taking actions to improve the company’s performance and business outlook.",
+      "without a precise fix on what problems/roadblocks a company confronts, managers are less clear about what value chain activities to benchmark.",
+      "the “worry list” helps company managers clarify their thinking about how best to modify the company’s value chain."
+    ],
+    "answer": 1
+  },
+  {
+    "q": "Which of the following is not accurate as concerns the task of identifying the strategic issues and problems that merit front-burner managerial attention?",
+    "options": [
+      "It entails drawing upon the results and conclusions from analyzing the company’s external environment.",
+      "It entails drawing on the results and conclusions from evaluating the company’s own resources and competitive position.",
+      "It entails developing a “worry list” of problems and issues for managerial strategy making.",
+      "Identifying the strategic issues and problems that the company faces is the first thing that company managers need to do before starting to analyze the company’s internal and external environment."
+    ],
+    "answer": 3
+  }
+];
+    // =========================================================================
+    // KẾT THÚC KHỐI DỮ LIỆU NHÚNG
+    // =========================================================================
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+    const THEME_KEY = 'offline_quiz_theme_v1';
+
+    // Pattern nhận diện các đáp án cần giữ cố định ở vị trí cuối cùng khi xáo trộn
+    const PIN_LAST_REGEX = /^(all of (these|the above)|none of (these|the above)|tất cả đều (đúng|sai)|cả .* đều (đúng|sai))\.?$/i;
+
+    const app = {
+      title: QUIZ_TITLE,
+      questions: normalizeQuestions(EMBEDDED_QUESTIONS),
+      view: 'setup', // 'setup' | 'quiz' | 'checkpoint' | 'results'
+      settings: {
+        shuffleQuestions: true,
+        shuffleOptions: true,
+        checkpointInterval: 5
+      },
+      session: null,
+      timerInterval: null
+    };
+
+    // Chuẩn hóa mảng câu hỏi và gán ID duy nhất
+    function normalizeQuestions(list) {
+      return list
+        .filter(item => item && typeof item.q === 'string' && Array.isArray(item.options) && item.options.length >= 2 && typeof item.answer === 'number')
+        .map((item, idx) => ({
+          id: idx,
+          q: item.q.trim(),
+          options: item.options.map(o => String(o).trim()),
+          answer: item.answer
+        }));
+    }
+
+    function getBestScoreKey() {
+      return 'offline_quiz_best_' + app.title.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    }
+
+    function getBestScore() {
+      try {
+        const val = localStorage.getItem(getBestScoreKey());
+        return val !== null ? parseInt(val, 10) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveBestScore(pct) {
+      try {
+        const current = getBestScore();
+        if (current === null || pct > current) {
+          localStorage.setItem(getBestScoreKey(), String(pct));
+        }
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Xáo trộn đáp án thông minh: giữ cố định các đáp án "All of these / All of the above..." ở cuối
+    function prepareOptions(question, shouldShuffle) {
+      const mapped = question.options.map((text, origIdx) => ({ text, origIdx }));
+      if (!shouldShuffle) return mapped;
+
+      const pinned = [];
+      const movable = [];
+      mapped.forEach(opt => {
+        if (PIN_LAST_REGEX.test(opt.text.trim())) {
+          pinned.push(opt);
+        } else {
+          movable.push(opt);
+        }
+      });
+      return [...shuffleArray(movable), ...pinned];
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function showToast(msg) {
+      const existing = document.querySelector('.toast');
+      if (existing) existing.remove();
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // VIEW MANAGEMENT & THEME
+    // =========================================================================
+    function switchView(name) {
+      app.view = name;
+      ['setup', 'quiz', 'checkpoint', 'results'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== name);
+      });
+      const showQuit = (name === 'quiz' || name === 'checkpoint');
+      document.getElementById('btn-header-quit').classList.toggle('hidden', !showQuit);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = saved ? (saved === 'dark') : prefersDark;
+      applyTheme(isDark);
+    }
+
+    function applyTheme(isDark) {
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+      try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    function renderSetupScreen() {
+      stopTimer();
+      document.getElementById('header-title').textContent = app.title;
+      document.getElementById('setup-title').textContent = app.title;
+      document.getElementById('setup-count').textContent = app.questions.length;
+      document.title = `${app.title} — Luyện Trắc Nghiệm Offline`;
+
+      const best = getBestScore();
+      const bestChip = document.getElementById('setup-best-chip');
+      if (best !== null) {
+        bestChip.classList.remove('hidden');
+        document.getElementById('setup-best-val').textContent = `${best}%`;
+      } else {
+        bestChip.classList.add('hidden');
+      }
+      switchView('setup');
+    }
+
+    // =========================================================================
+    // TIMER
+    // =========================================================================
+    function startTimer() {
+      stopTimer();
+      app.timerInterval = setInterval(() => {
+        if (!app.session) return;
+        const sec = Math.floor((Date.now() - app.session.startTime) / 1000);
+        document.getElementById('stat-timer').textContent = formatTime(sec);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (app.timerInterval) {
+        clearInterval(app.timerInterval);
+        app.timerInterval = null;
+      }
+    }
+
+    // =========================================================================
+    // QUIZ ENGINE (MAIN FLOW + CHECKPOINT RETRY UNTIL CORRECT)
+    // =========================================================================
+    function startQuiz(customPool = null, isWrongOnlyMode = false) {
+      app.settings.shuffleQuestions = document.getElementById('opt-shuffle-q').checked;
+      app.settings.shuffleOptions = document.getElementById('opt-shuffle-a').checked;
+      app.settings.checkpointInterval = parseInt(document.getElementById('opt-checkpoint').value, 10) || 0;
+
+      let pool = customPool ? [...customPool] : [...app.questions];
+      if (pool.length === 0) {
+        showToast('Không có câu hỏi để bắt đầu.');
+        return;
+      }
+      if (app.settings.shuffleQuestions) {
+        pool = shuffleArray(pool);
+      }
+
+      app.session = {
+        isWrongOnlyMode,
+        mainQueue: pool,
+        mainIndex: 0,
+        answeredInBatch: 0,
+        batchWrong: [],
+
+        inReview: false,
+        reviewQueue: [],
+        reviewTotalInitial: 0,
+        reviewCleared: 0,
+
+        correctFirstTry: 0,
+        wrongFirstTry: 0,
+        streak: 0,
+        wrongRecords: [], // { question, chosenOrigIdx }
+
+        currentOptions: [],
+        isAnswered: false,
+        startTime: Date.now()
+      };
+
+      document.getElementById('stat-timer').textContent = '00:00';
+      startTimer();
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    function getActiveQuestion() {
+      const s = app.session;
+      return s.inReview ? s.reviewQueue[0] : s.mainQueue[s.mainIndex];
+    }
+
+    function renderQuestion() {
+      const s = app.session;
+      const question = getActiveQuestion();
+      if (!question) {
+        finishQuiz();
+        return;
+      }
+
+      s.isAnswered = false;
+      s.currentOptions = prepareOptions(question, app.settings.shuffleOptions);
+
+      // Update top progress & badges
+      const totalMain = s.mainQueue.length;
+      const progressFill = document.getElementById('quiz-progress-fill');
+      const reviewBadge = document.getElementById('quiz-review-badge');
+      const reviewStrip = document.getElementById('review-strip');
+      const card = document.getElementById('question-card');
+
+      if (s.inReview) {
+        const remaining = s.reviewQueue.length;
+        const pct = Math.round((s.reviewCleared / Math.max(1, s.reviewTotalInitial)) * 100);
+        document.getElementById('quiz-progress-label').textContent = `Ôn câu sai (còn ${remaining} câu)`;
+        progressFill.style.width = `${pct}%`;
+        progressFill.classList.add('review-mode');
+        reviewBadge.classList.remove('hidden');
+        reviewStrip.classList.remove('hidden');
+        document.getElementById('review-strip-text').textContent =
+          `Vòng ôn lại câu sai — Còn ${remaining} câu cần trả lời đúng để tiếp tục`;
+        card.classList.add('review-border');
+      } else {
+        const currentNum = s.mainIndex + 1;
+        const pct = Math.round((s.mainIndex / totalMain) * 100);
+        document.getElementById('quiz-progress-label').textContent = `Câu ${currentNum} / ${totalMain}`;
+        progressFill.style.width = `${pct}%`;
+        progressFill.classList.remove('review-mode');
+        reviewBadge.classList.add('hidden');
+        reviewStrip.classList.add('hidden');
+        card.classList.remove('review-border');
+      }
+
+      document.getElementById('stat-correct').textContent = s.correctFirstTry;
+      document.getElementById('stat-wrong').textContent = s.wrongFirstTry;
+      document.getElementById('stat-streak').textContent = s.streak;
+
+      // Render question & options
+      document.getElementById('question-text').textContent = question.q;
+      const listEl = document.getElementById('options-list');
+      listEl.innerHTML = s.currentOptions.map((opt, idx) => `
+        <button type="button" class="option-btn" data-idx="${idx}" data-orig="${opt.origIdx}">
+          <span class="option-key">${LETTERS[idx] || (idx + 1)}</span>
+          <span>${escapeHtml(opt.text)}</span>
+        </button>
+      `).join('');
+
+      listEl.querySelectorAll('.option-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          handleSelectOption(parseInt(btn.dataset.orig, 10));
+        });
+      });
+
+      document.getElementById('feedback-bar').classList.add('hidden');
+    }
+
+    function handleSelectOption(chosenOrigIdx) {
+      const s = app.session;
+      if (!s || s.isAnswered) return;
+      s.isAnswered = true;
+
+      const question = getActiveQuestion();
+      const isCorrect = (chosenOrigIdx === question.answer);
+
+      if (!s.inReview) {
+        if (isCorrect) {
+          s.correctFirstTry++;
+          s.streak++;
+        } else {
+          s.wrongFirstTry++;
+          s.streak = 0;
+          s.batchWrong.push(question);
+          s.wrongRecords.push({ question, chosenOrigIdx });
+        }
+      } else {
+        // Trong vòng ôn: nếu đúng thì loại khỏi hàng đợi, nếu sai thì đẩy về cuối hàng đợi để làm lại
+        const currentQ = s.reviewQueue.shift();
+        if (isCorrect) {
+          s.reviewCleared++;
+          s.streak++;
+        } else {
+          s.streak = 0;
+          s.reviewQueue.push(currentQ);
+        }
+      }
+
+      // Cập nhật số liệu live
+      document.getElementById('stat-correct').textContent = s.correctFirstTry;
+      document.getElementById('stat-wrong').textContent = s.wrongFirstTry;
+      document.getElementById('stat-streak').textContent = s.streak;
+
+      // Tô màu đáp án
+      let correctLetter = '';
+      document.querySelectorAll('.option-btn').forEach((btn, idx) => {
+        btn.disabled = true;
+        const orig = parseInt(btn.dataset.orig, 10);
+        if (orig === question.answer) {
+          btn.classList.add('is-correct');
+          correctLetter = LETTERS[idx] || (idx + 1);
+        } else if (orig === chosenOrigIdx && !isCorrect) {
+          btn.classList.add('is-wrong');
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      });
+
+      // Hiện thanh phản hồi
+      const fbBar = document.getElementById('feedback-bar');
+      const fbMsg = document.getElementById('feedback-msg');
+      fbBar.classList.remove('hidden', 'ok', 'err');
+      if (isCorrect) {
+        fbBar.classList.add('ok');
+        fbMsg.textContent = s.inReview
+          ? 'Chính xác! Bạn đã vượt qua câu này.'
+          : 'Chính xác! Làm tốt lắm.';
+      } else {
+        fbBar.classList.add('err');
+        fbMsg.textContent = s.inReview
+          ? `Chưa đúng (Đáp án: ${correctLetter}). Câu này sẽ được hỏi lại ở cuối vòng ôn.`
+          : `Chưa chính xác. Đáp án đúng là ${correctLetter}.`;
+      }
+    }
+
+    function nextStep() {
+      const s = app.session;
+      if (!s || !s.isAnswered) return;
+
+      if (s.inReview) {
+        if (s.reviewQueue.length === 0) {
+          s.inReview = false;
+          if (s.mainIndex >= s.mainQueue.length) {
+            finishQuiz();
+            return;
+          }
+          showToast('Đã hoàn thành vòng ôn câu sai! Tiếp tục bài làm.');
+        }
+        renderQuestion();
+        return;
+      }
+
+      // Tiến tới câu tiếp theo trong luồng chính
+      s.mainIndex++;
+      s.answeredInBatch++;
+
+      const interval = app.settings.checkpointInterval;
+      const reachedInterval = interval > 0 && s.answeredInBatch >= interval;
+      const reachedEnd = s.mainIndex >= s.mainQueue.length;
+
+      // Nếu đạt mốc N câu (và chưa phải câu cuối cùng) mà có câu sai -> mở màn hình chuyển tiếp vòng ôn
+      if (reachedInterval && !reachedEnd && s.batchWrong.length > 0) {
+        s.answeredInBatch = 0;
+        const count = s.batchWrong.length;
+        document.getElementById('checkpoint-title').textContent = `Vòng ôn lại câu sai (${count} câu)`;
+        document.getElementById('checkpoint-desc').textContent =
+          `Bạn có ${count} câu trả lời sai trong đợt vừa rồi. Hãy làm lại cho đến khi chọn đúng toàn bộ trước khi tiếp tục luồng câu hỏi chính.`;
+        switchView('checkpoint');
+        return;
+      }
+
+      if (reachedInterval) {
+        s.answeredInBatch = 0;
+      }
+
+      if (reachedEnd) {
+        finishQuiz();
+        return;
+      }
+
+      renderQuestion();
+    }
+
+    function startCheckpointRound() {
+      const s = app.session;
+      if (!s || s.batchWrong.length === 0) return;
+      s.inReview = true;
+      s.reviewQueue = shuffleArray(s.batchWrong);
+      s.reviewTotalInitial = s.reviewQueue.length;
+      s.reviewCleared = 0;
+      s.batchWrong = [];
+      switchView('quiz');
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // RESULTS SCREEN
+    // =========================================================================
+    function finishQuiz() {
+      stopTimer();
+      const s = app.session;
+      const total = s.mainQueue.length;
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - s.startTime) / 1000));
+      const pct = total > 0 ? Math.round((s.correctFirstTry / total) * 100) : 0;
+
+      if (!s.isWrongOnlyMode) {
+        saveBestScore(pct);
+      }
+      const best = getBestScore();
+
+      document.getElementById('res-pct').textContent = `${pct}%`;
+      document.getElementById('res-score').textContent = `${s.correctFirstTry}/${total}`;
+      document.getElementById('res-acc').textContent = `${pct}%`;
+      document.getElementById('res-time').textContent = formatTime(elapsedSec);
+      document.getElementById('res-best').textContent = best !== null ? `${best}%` : `${pct}%`;
+
+      document.getElementById('res-sub').textContent = s.isWrongOnlyMode
+        ? `${app.title} (Chế độ làm lại câu sai)`
+        : app.title;
+
+      const heading = document.getElementById('res-heading');
+      if (pct === 100) heading.textContent = 'Xuất sắc! Bạn đã đúng 100%!';
+      else if (pct >= 80) heading.textContent = 'Rất tốt! Gần đạt điểm tuyệt đối rồi!';
+      else if (pct >= 50) heading.textContent = 'Khá tốt! Hãy ôn kỹ các câu sai bên dưới nhé.';
+      else heading.textContent = 'Cố lên! Làm lại vài lượt sẽ nhớ rất nhanh.';
+
+      // Nút làm lại các câu bị sai
+      const btnRetryWrong = document.getElementById('btn-retry-wrong');
+      if (s.wrongRecords.length > 0) {
+        btnRetryWrong.classList.remove('hidden');
+        btnRetryWrong.textContent = `Làm lại ${s.wrongRecords.length} câu bị sai`;
+      } else {
+        btnRetryWrong.classList.add('hidden');
+      }
+
+      // Danh sách câu sai
+      const wrongListEl = document.getElementById('wrong-review-list');
+      if (s.wrongRecords.length === 0) {
+        wrongListEl.innerHTML = `<div class="perfect-box">Tuyệt vời! Bạn không trả lời sai câu nào trong lượt này.</div>`;
+      } else {
+        wrongListEl.innerHTML = s.wrongRecords.map((rec, i) => `
+          <div class="wrong-item">
+            <div class="wrong-item-q">${i + 1}. ${escapeHtml(rec.question.q)}</div>
+            <div class="wrong-item-ans">
+              <div class="ans-user"><strong>Bạn chọn:</strong> ${escapeHtml(rec.question.options[rec.chosenOrigIdx])}</div>
+              <div class="ans-right"><strong>Đáp án đúng:</strong> ${escapeHtml(rec.question.options[rec.question.answer])}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      switchView('results');
+    }
+
+    // =========================================================================
+    // LOAD EXTERNAL JSON FILE (OPTIONAL SECONDARY FEATURE)
+    // =========================================================================
+    function handleExternalJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error('Invalid format');
+          const normalized = normalizeQuestions(parsed);
+          if (normalized.length === 0) {
+            showToast('File JSON không có câu hỏi hợp lệ nào.');
+            return;
+          }
+          app.title = file.name.replace(/\.json$/i, '');
+          app.questions = normalized;
+          renderSetupScreen();
+          showToast(`Đã nạp thành công ${normalized.length} câu hỏi!`);
+        } catch (err) {
+          showToast('File JSON không đúng định dạng chuẩn.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderSetupScreen();
+
+      document.getElementById('btn-theme-toggle').addEventListener('click', toggleTheme);
+      document.getElementById('btn-brand-home').addEventListener('click', renderSetupScreen);
+      document.getElementById('btn-header-quit').addEventListener('click', renderSetupScreen);
+
+      document.getElementById('btn-start').addEventListener('click', () => startQuiz(null, false));
+      document.getElementById('btn-next').addEventListener('click', nextStep);
+      document.getElementById('btn-start-checkpoint').addEventListener('click', startCheckpointRound);
+
+      document.getElementById('btn-retry-wrong').addEventListener('click', () => {
+        if (!app.session || app.session.wrongRecords.length === 0) return;
+        const missedQuestions = app.session.wrongRecords.map(r => r.question);
+        startQuiz(missedQuestions, true);
+      });
+
+      document.getElementById('btn-replay-all').addEventListener('click', () => startQuiz(null, false));
+      document.getElementById('btn-back-setup').addEventListener('click', renderSetupScreen);
+
+      // Nạp file JSON phụ
+      const jsonInput = document.getElementById('json-file-input');
+      document.getElementById('btn-load-json').addEventListener('click', () => jsonInput.click());
+      jsonInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) {
+          handleExternalJson(e.target.files[0]);
+          jsonInput.value = '';
+        }
+      });
+
+      // Phím tắt bàn phím
+      document.addEventListener('keydown', (e) => {
+        if (app.view === 'checkpoint') {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            startCheckpointRound();
+          }
+          return;
+        }
+
+        if (app.view !== 'quiz' || !app.session) return;
+
+        const key = e.key.toLowerCase();
+        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+
+        if (key in keyMap && !app.session.isAnswered) {
+          const idx = keyMap[key];
+          if (app.session.currentOptions[idx]) {
+            e.preventDefault();
+            handleSelectOption(app.session.currentOptions[idx].origIdx);
+          }
+          return;
+        }
+
+        if ((e.key === 'Enter' || e.key === ' ') && app.session.isAnswered) {
+          e.preventDefault();
+          nextStep();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
